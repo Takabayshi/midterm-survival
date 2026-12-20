@@ -2,7 +2,8 @@
  const cfg=window.QUIZ_DATABASE,$=s=>document.querySelector(s);
  const login=$('#login'),dash=$('#dashboard'),form=$('#login-form'),msg=$('#login-status'),dataStatus=$('#data-status');
  let token=null,records=[],busy=false,expiration=0;
- const sectionNames=['Clauses','Sentence structures','Comparison paragraphs','Opinion paragraphs','Paragraph coherence'];
+ const subjects={writing:{total:75,count:5,view:'latest_quiz_progress',names:['Clauses','Sentence structures','Comparison paragraphs','Opinion paragraphs','Paragraph coherence']},marketing:{total:60,count:4,view:'latest_marketing_progress',names:['Digital Marketing & Funnel','Branding & Brand Positioning','Market Research & Customer Persona','Developing a Content Calendar']}};
+ let subject=subjects.writing;
  async function api(path,options={},auth=false){
    const headers={apikey:cfg.key,'Content-Type':'application/json',...(auth?{Authorization:'Bearer '+token}:{}),...(options.headers||{})};
    const res=await fetch(cfg.url+path,{...options,headers,cache:'no-store'});
@@ -34,22 +35,22 @@
    for(const r of filtered){
      const tr=document.createElement('tr');
      const cell=v=>{const td=document.createElement('td');td.textContent=String(v);tr.append(td);return td};
-     cell(r.nickname);cell(r.score+'/75');const a=cell(r.answered+'/75'),bar=document.createElement('div'),fill=document.createElement('span');bar.className='bar';fill.style.width=Math.max(0,Math.min(100,r.answered/75*100))+'%';bar.append(fill);a.append(bar);
-     cell(r.completed+'/5');cell(r.best_streak);cell(r.score*10);cell(r.completed===5?(r.score===75?'🐰 👑':'🐰'):'—');cell(new Date(r.submitted_at).toLocaleString());
-     const td=cell(''),details=document.createElement('details'),summary=document.createElement('summary'),list=document.createElement('div');summary.textContent='View sections';list.className='section-details';(Array.isArray(r.sections)?r.sections:[]).slice(0,5).forEach((s,i)=>{const item=document.createElement('div');item.textContent=sectionNames[i]+': '+String(s.score??0)+'/15, '+String(s.answered??0)+' answered'+(s.completed?' ✓':'');list.append(item)});details.append(summary,list);td.append(details);rows.append(tr);
+     cell(r.nickname);cell(r.score+'/'+subject.total);const a=cell(r.answered+'/'+subject.total),bar=document.createElement('div'),fill=document.createElement('span');bar.className='bar';fill.style.width=Math.max(0,Math.min(100,r.answered/subject.total*100))+'%';bar.append(fill);a.append(bar);
+     cell(r.completed+'/'+subject.count);cell(r.best_streak);cell(r.score*10);cell(r.completed===subject.count?(r.score===subject.total?'🐰 👑':'🐰'):'—');cell(new Date(r.submitted_at).toLocaleString());
+     const td=cell(''),details=document.createElement('details'),summary=document.createElement('summary'),list=document.createElement('div');summary.textContent='View sections';list.className='section-details';(Array.isArray(r.sections)?r.sections:[]).slice(0,subject.count).forEach((s,i)=>{const item=document.createElement('div');item.textContent=subject.names[i]+': '+String(s.score??0)+'/15, '+String(s.answered??0)+' answered'+(s.completed?' ✓':'');list.append(item)});details.append(summary,list);td.append(details);rows.append(tr);
    }
  }
  async function load(){
    if(!token||Date.now()>expiration){clean();msg.textContent='Session expired. Please sign in again.';return}
-   const refresh=$('#refresh');refresh.disabled=true;dataStatus.textContent='Loading progress…';
+   const refresh=$('#refresh'),selector=$('#subject');refresh.disabled=true;selector.disabled=true;dataStatus.textContent='Loading progress…';
    try{
-     const result=await api('/rest/v1/latest_quiz_progress?select=*&order=submitted_at.desc&limit=1000',{},true);
-     records=Array.isArray(result)?result:[];$('#students').textContent=records.length;$('#average').textContent=records.length?(records.reduce((a,r)=>a+r.score,0)/records.length).toFixed(1):'—';$('#finished').textContent=records.filter(r=>r.completed===5).length;$('#perfect').textContent=records.filter(r=>r.completed===5&&r.score===75).length;draw();dataStatus.textContent='Updated '+new Date().toLocaleTimeString()+(records.length===1000?' · Showing latest 1,000 browsers':'');
+     const result=await api('/rest/v1/'+subject.view+'?select=*&order=submitted_at.desc&limit=1000',{},true);
+     records=Array.isArray(result)?result:[];$('#students').textContent=records.length;$('#average').textContent=records.length?(records.reduce((a,r)=>a+r.score,0)/records.length).toFixed(1):'—';$('#finished').textContent=records.filter(r=>r.completed===subject.count).length;$('#perfect').textContent=records.filter(r=>r.completed===subject.count&&r.score===subject.total).length;draw();dataStatus.textContent='Updated '+new Date().toLocaleTimeString()+(records.length===1000?' · Showing latest 1,000 browsers':'');
    }catch(e){if(e.status===401||e.status===403){clean();msg.textContent='Session expired or not authorized.'}else{dataStatus.textContent=e.message}}
-   finally{refresh.disabled=false}
+   finally{refresh.disabled=false;selector.disabled=false}
  }
  form.addEventListener('submit',e=>{e.preventDefault();authenticate(false)});$('#signup').onclick=()=>authenticate(true);
- $('#refresh').onclick=load;$('#filter').oninput=draw;$('#logout').onclick=async()=>{const old=token;clean();msg.textContent='Signed out.';if(old)try{await fetch(cfg.url+'/auth/v1/logout',{method:'POST',headers:{apikey:cfg.key,Authorization:'Bearer '+old}})}catch{}};
+ $('#subject').onchange=()=>{subject=subjects[$('#subject').value];records=[];draw();$('#students').textContent='0';$('#average').textContent='—';$('#finished').textContent='0';$('#perfect').textContent='0';$('#average-label').textContent='Average score / '+subject.total;$('#finished-label').textContent='All '+subject.count+' completed';load()};$('#refresh').onclick=load;$('#filter').oninput=draw;$('#logout').onclick=async()=>{const old=token;clean();msg.textContent='Signed out.';if(old)try{await fetch(cfg.url+'/auth/v1/logout',{method:'POST',headers:{apikey:cfg.key,Authorization:'Bearer '+old}})}catch{}};
  // Discard any confirmation redirect tokens instead of persisting them.
  if(location.hash)history.replaceState(null,'',location.pathname+location.search);
 })();

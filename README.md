@@ -1,4 +1,4 @@
-# Midterm Survival — English Writing
+# Midterm Survival — Study Hub
 
 A static, mobile-friendly English Writing practice quiz with 75 multiple-choice questions across five sections, instant explanations, XP, streaks, retries, and two collectible rewards.
 
@@ -19,11 +19,11 @@ For updates, edit the corresponding file and commit it. The Pages address stays 
 
 To preview the rewards, append ?demo=rewards to your hosted URL.
 
-Quiz progress is stored in each visitor's browser. It does not automatically move between different domains. No backend or API keys are required.
+Quiz progress is stored in each visitor's browser. It does not automatically move between different domains. No backend is required for local quiz practice; optional progress sharing uses the existing Supabase project.
 
 
 ## Optional class tracking
 The quiz keeps its existing browser-local progress. Students can voluntarily share an alias and their progress with the administrator; no login is required for students. The private admin dashboard is at admin.html. Its Supabase Auth login is separate from GitHub. Only a server-authorized administrator can read records; the public browser key cannot read submissions. Scores are self-reported and should not be used as official grades. Stopping sharing stops future sync, but previously submitted records remain.
 
 ## Five-subject hub
-The homepage now lists five subjects (Code of Conduct excluded). Applied Academic Writing is at writing.html and uses the original quiz data, progress key, optional sharing and rewards. The other four subjects are clearly marked as awaiting study materials. The old ?demo=rewards URL redirects to the Writing rewards demo. The dashboard currently reports Writing only.
+The homepage now lists five subjects (Code of Conduct excluded). Applied Academic Writing is at writing.html and uses the original quiz data, progress key, optional sharing and rewards. Introduction to Digital Marketing is at marketing.html: 60 original practice questions across four weeks, with separate browser-local progress and rewards. The other three subjects are marked as awaiting study materials. The old ?demo=rewards URL redirects to the Writing rewards demo. The dashboard can switch between Writing and Digital Marketing. Each subject has its own optional nickname-sharing consent and separate Supabase progress table.
