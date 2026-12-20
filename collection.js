@@ -60,7 +60,7 @@
     document.querySelector('#collection-caption').textContent=s.secret?'Every subject finished. The rare edition is yours.':s.ready?'You have '+s.ready+' unopened '+(s.ready===1?'box':'boxes')+' waiting.':'Five little worlds to explore. One mystery to discover.';
   }
   const dialog=document.querySelector('#figure-dialog');
-  let returnFocus=null;
+  let returnFocus=null,revealSequence=0;
   function show(id,claim){
     const toy=[...subjects,secret].find(s=>s.id===id);if(!toy||!dialog)return;
     const s=state(),earned=id==='secret'?s.secret:s.unlocked[subjects.indexOf(toy)];
@@ -69,9 +69,13 @@
       opened.add(id);try{localStorage.setItem(openKey,JSON.stringify([...opened]))}catch{}
     }else if(!(preview&&id!=='secret')&&!(earned&&opened.has(id)))return;
     returnFocus=id;
-    dialog.querySelector('#figure-content').innerHTML='<div class="reveal-art '+(claim?'new-reveal':'')+'">'+art(toy)+'</div><div class="reveal-info"><span class="reveal-label">'+(preview?'Series preview':claim?'New collectible unlocked':id==='secret'?'Secret edition':'Collected')+'</span><h2 id="figure-title">'+toy.toy+'</h2><p>'+toy.lore+'</p><p class="reveal-subject">'+toy.name+'</p><button type="button" class="toy-button primary" id="close-figure">Back to collection</button></div>';
+    const content=dialog.querySelector('#figure-content'),sequence=++revealSequence;
+    const reveal=()=>{if(!dialog.open||sequence!==revealSequence)return;content.innerHTML='<div class="reveal-art '+(claim?'new-reveal':'')+'">'+art(toy)+'</div><div class="reveal-info"><span class="reveal-label">'+(preview?'Series preview':claim?'New collectible unlocked':id==='secret'?'Secret edition':'Collected')+'</span><h2 id="figure-title">'+toy.toy+'</h2><p>'+toy.lore+'</p><p class="reveal-subject">'+toy.name+'</p><button type="button" class="toy-button primary" id="close-figure">Back to collection</button></div>';dialog.querySelector('#close-figure')?.focus()};
     renderCollection();
-    dialog.showModal();dialog.querySelector('#close-figure').focus();
+    if(claim&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+      content.innerHTML='<div class="unbox-motion">'+box(toy,true)+'</div><div class="reveal-info"><h2 id="figure-title">Opening your box…</h2><p>Meet your new Little Wanderer.</p><button type="button" class="toy-button" id="close-figure">Close</button></div>';
+      dialog.showModal();setTimeout(reveal,650);
+    }else{dialog.showModal();reveal();}
   }
   if(dialog){
     document.querySelector('#collection-shelf').addEventListener('click',e=>{const b=e.target.closest('[data-open],[data-view]');if(b)show(b.dataset.open||b.dataset.view,!!b.dataset.open)});

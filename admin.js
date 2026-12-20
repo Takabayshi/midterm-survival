@@ -12,7 +12,7 @@
    return value;
  }
  function lock(on){busy=on;form.querySelectorAll('button').forEach(b=>b.disabled=on)}
- function clean(){token=null;expiration=0;records=[];$('#rows').replaceChildren();dash.hidden=true;login.hidden=false;$('#password').value=''}
+ function clean(){$('#question-insights').replaceChildren();$('#question-insight-status').textContent='';token=null;expiration=0;records=[];$('#rows').replaceChildren();dash.hidden=true;login.hidden=false;$('#password').value=''}
  async function authenticate(signup){
    if(busy||!form.reportValidity())return;
    lock(true);msg.textContent=signup?'Creating login…':'Signing in…';
@@ -40,12 +40,22 @@
      const td=cell(''),details=document.createElement('details'),summary=document.createElement('summary'),list=document.createElement('div');summary.textContent='View sections';list.className='section-details';(Array.isArray(r.sections)?r.sections:[]).slice(0,subject.count).forEach((s,i)=>{const item=document.createElement('div');item.textContent=subject.names[i]+': '+String(s.score??0)+'/'+subject.per+', '+String(s.answered??0)+' answered'+(s.completed?' ✓':'');list.append(item)});details.append(summary,list);td.append(details);rows.append(tr);
    }
  }
+ async function insights(){
+   const key=$('#subject').value,mode=key.endsWith('Easy')?'easy':'hard',sub=key.replace(/Easy$/,'');
+   const list=$('#question-insights'),status=$('#question-insight-status');list.replaceChildren();status.textContent='Loading anonymous statistics…';
+   try{const rows=await api('/rest/v1/latest_question_practice?select=attempts&subject=eq.'+sub+'&mode=eq.'+mode+'&order=submitted_at.desc&limit=1000',{},true);const totals={};
+     for(const row of rows)for(const [id,p] of Object.entries(row.attempts||{})){if(!window.QuestionCatalog[sub]?.[id]||!Array.isArray(p)||p.length!==2||!Number.isInteger(p[0])||!Number.isInteger(p[1])||p[0]<1||p[0]>10000||p[1]<0||p[1]>p[0])continue;const x=totals[id]||={n:0,wrong:0};x.n+=p[0];x.wrong+=p[1]}
+     const hard=Object.entries(totals).filter(([,r])=>r.wrong>0).sort((a,b)=>b[1].wrong/b[1].n-a[1].wrong/a[1].n||b[1].n-a[1].n).slice(0,10);status.textContent=rows.length?rows.length+' participating browsers · highest mistake rate first'+(rows.length===1000?' · latest 1,000 browsers':''):'No anonymous question data shared yet.';
+     if(rows.length&&!hard.length)status.textContent+=' No incorrect answers recorded.';
+     for(const [id,r] of hard){const item=document.createElement('li'),b=document.createElement('b'),desc=document.createElement('div');b.textContent=window.QuestionCatalog[sub][id].question;desc.textContent=window.QuestionCatalog[sub][id].topic+' · '+Math.round(100*r.wrong/r.n)+'% incorrect ('+r.wrong+'/'+r.n+' attempts)';item.append(b,desc);list.append(item)}
+   }catch(e){status.textContent='Question statistics unavailable. Try Refresh.'}
+ }
  async function load(){
    if(!token||Date.now()>expiration){clean();msg.textContent='Session expired. Please sign in again.';return}
    const refresh=$('#refresh'),selector=$('#subject');refresh.disabled=true;selector.disabled=true;dataStatus.textContent='Loading progress…';
    try{
      const result=await api('/rest/v1/'+subject.view+'?select=*&order=submitted_at.desc&limit=1000'+(subject.filter||''),{},true);
-     records=Array.isArray(result)?result:[];$('#students').textContent=records.length;$('#average').textContent=records.length?(records.reduce((a,r)=>a+r.score,0)/records.length).toFixed(1):'—';$('#finished').textContent=records.filter(r=>r.completed===subject.count).length;$('#perfect').textContent=records.filter(r=>r.completed===subject.count&&r.score===subject.total).length;draw();dataStatus.textContent='Updated '+new Date().toLocaleTimeString()+(records.length===1000?' · Showing latest 1,000 browsers':'');
+     records=Array.isArray(result)?result:[];$('#students').textContent=records.length;$('#average').textContent=records.length?(records.reduce((a,r)=>a+r.score,0)/records.length).toFixed(1):'—';$('#finished').textContent=records.filter(r=>r.completed===subject.count).length;$('#perfect').textContent=records.filter(r=>r.completed===subject.count&&r.score===subject.total).length;draw();await insights();dataStatus.textContent='Updated '+new Date().toLocaleTimeString()+(records.length===1000?' · Showing latest 1,000 browsers':'');
    }catch(e){if(e.status===401||e.status===403){clean();msg.textContent='Session expired or not authorized.'}else{dataStatus.textContent=e.message}}
    finally{refresh.disabled=false;selector.disabled=false}
  }

@@ -6,7 +6,7 @@ const keys={hard:hardKey,easy:'midterm-survival-'+subject+'-easy-v1'};
 const modeKey='midterm-survival-'+subject+'-mode-v1';
 const easyIndices={finance:Array.from({length:5},()=>[0,1,2,3,4,5,6,7]),writing:[[0,1,2,3,4,5,6,9],[0,1,2,3,4,6,10,13],[0,1,2,3,4,5,7,9],[0,1,2,3,4,5,7,10],[0,1,2,3,4,5,8,9]],marketing:[[0,1,2,3,4,5,6,7],[0,1,2,3,4,5,6,7],[0,1,2,4,5,6,7,8],[0,1,2,3,4,5,6,7]]};
 const banks={};
-for(const level of ['easy','hard'])banks[level]=chapters.map(([topic,emoji,items],section)=>({topic,emoji,questions:(level==='easy'?easyIndices[subject][section]:items.map((_,i)=>i)).map(i=>{const [question,options,answer,why]=items[i];return{question,options,answer,why,hint:gameHints[subject][section][i]}})}));
+for(const level of ['easy','hard'])banks[level]=chapters.map(([topic,emoji,items],section)=>({topic,emoji,questions:(level==='easy'?easyIndices[subject][section]:items.map((_,i)=>i)).map(i=>{const [question,options,answer,why]=items[i];return{id:section+'-'+i,question,options,answer,why,hint:gameHints[subject][section][i]}})}));
 const fresh=()=>({index:0,selected:null,score:0,streak:0,bestStreak:0,finished:false,bestScore:null,recordStreak:0,assisted:0,hintLevel:0,hinted:false,wrong:[]});
 const saved={easy:banks.easy.map(fresh),hard:banks.hard.map(fresh)};
 for(const level of ['easy','hard']){
@@ -19,10 +19,11 @@ for(const level of ['easy','hard']){
   }
  }catch{}
 }
+for(const level of ['easy','hard'])saved[level].forEach((p,i)=>p.wrong.forEach(j=>{const q=banks[level][i].questions[j];if(q)StudyMemory.importWrong(subject,level,q.id)}));
 let mode=saved.hard.some(p=>p.index>0||p.selected!==null||p.bestScore!==null)?'hard':'easy';
 try{const remembered=localStorage.getItem(modeKey);if(remembered==='easy'||remembered==='hard')mode=remembered}catch{}
 let lessons=banks[mode],progress=saved[mode],active=null;
-window.StudyQuiz={subject,keys,get mode(){return mode},get progress(){return progress}};
+window.StudyQuiz={subject,keys,get mode(){return mode},get progress(){return progress},banks,menu,subjectName};
 function save(level=mode,notify=true){try{localStorage.setItem(keys[level],JSON.stringify(saved[level]));if(notify)window.dispatchEvent(new Event('quiz-progress-saved'))}catch{}}
 function setMode(level){if(!banks[level])return;mode=level;lessons=banks[mode];progress=saved[mode];try{localStorage.setItem(modeKey,mode)}catch{}main.dataset.mode=mode;menu(true);window.dispatchEvent(new Event('quiz-mode-changed'))}
 function modePicker(){return '<div class="mode-picker" role="group" aria-label="Quiz difficulty">'+['easy','hard'].map(level=>'<button type="button" class="mode-card" data-mode="'+level+'" aria-pressed="'+(mode===level)+'"><b>'+(level==='easy'?'Easy mode':'Hard mode')+(mode===level?' <span aria-hidden="true">✓</span>':'')+'</b><span class="mode-count">'+banks[level].reduce((n,l)=>n+l.questions.length,0)+' questions total</span><small>'+(level==='easy'?'8 core questions per section':'All 15 questions per section')+'</small><small>'+saved[level].filter(p=>p.bestScore!=null).length+'/'+banks[level].length+' sections done</small></button>').join('')+'</div><p class="mode-note">Separate progress for each mode. Complete Hard mode to earn your collectible.</p>'}
@@ -47,7 +48,7 @@ function menu(focus=false){
     const action=p.finished?'Results':started?'Resume':'Start';
     return '<button class="section-button" data-section="'+i+'"><span class="section-icon" style="--tint:'+colors[i]+'" aria-hidden="true">'+l.emoji+'</span><span class="section-info"><b>'+l.topic+'</b><small>'+detail+'</small></span><span class="section-action">'+action+'</span></button>'
   }).join('')+'</div><p class="score-note">Earn 10 XP for each correct answer. Keep getting answers right to build your streak!</p>'+(completed===lessons.length?'<div class="overview-end"><div><strong>All sections complete! 🎉</strong><br>Best total: '+score+'/'+total+' · '+score*10+' XP</div><a target="_blank" rel="noopener noreferrer" id="totalShare">Share score</a></div>':'');
-  root.innerHTML+=StudyCollection.subjectPanel(subject,saved.hard);root.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
+  root.innerHTML+=window.StudyTools?.menuHTML(subject)||'';root.innerHTML+=StudyCollection.subjectPanel(subject,saved.hard);window.StudyTools?.bindMenu();root.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
   root.querySelectorAll('[data-section]').forEach(b=>b.onclick=()=>openSection(Number(b.dataset.section)));
   const totalShare=root.querySelector('#totalShare');if(totalShare)totalShare.href=shareUrl('I finished '+subjectName+' ('+mode+' mode) with '+score+'/'+total+' and '+score*10+' XP! 💜');
   if(focus)focusHeading();
@@ -64,7 +65,7 @@ function render(focus=false){
   const second=root.querySelector('#second');if(second)second.onclick=()=>{p.hintLevel=2;save();render();root.querySelector('#hint').focus({preventScroll:true})};
   root.querySelectorAll('[data-option]').forEach(b=>b.onclick=()=>{
     if(p.selected!==null)return;
-    p.selected=Number(b.dataset.option);
+    p.selected=Number(b.dataset.option);StudyMemory.record(subject,mode,q.id,p.selected===q.answer);
     if(p.selected===q.answer){p.score++;p.streak++;p.bestStreak=Math.max(p.bestStreak,p.streak)}else {p.streak=0;if(!p.wrong.includes(p.index))p.wrong.push(p.index)}
     save();render();root.querySelector('#next').focus({preventScroll:true});root.querySelector('.feedback').scrollIntoView({block:'nearest',behavior:'auto'});
   });
