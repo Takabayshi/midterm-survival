@@ -24,3 +24,6 @@ Quiz progress is stored in each visitor's browser. It does not automatically mov
 
 ## Optional class tracking
 The quiz keeps its existing browser-local progress. Students can voluntarily share an alias and their progress with the administrator; no login is required for students. The private admin dashboard is at admin.html. Its Supabase Auth login is separate from GitHub. Only a server-authorized administrator can read records; the public browser key cannot read submissions. Scores are self-reported and should not be used as official grades. Stopping sharing stops future sync, but previously submitted records remain.
+
+## Five-subject hub
+The homepage now lists five subjects (Code of Conduct excluded). Applied Academic Writing is at writing.html and uses the original quiz data, progress key, optional sharing and rewards. The other four subjects are clearly marked as awaiting study materials. The old ?demo=rewards URL redirects to the Writing rewards demo. The dashboard currently reports Writing only.

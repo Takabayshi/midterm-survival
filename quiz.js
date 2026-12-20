@@ -15,6 +15,7 @@ function stat(symbol,value,label,cls=''){return '<div class="stat '+cls+'"><span
 function focusHeading(){const heading=root.querySelector('h2');if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true})}window.scrollTo(0,0)}
 function bind(id,fn){root.querySelector('#'+id).onclick=fn}
 function menu(focus=false){
+  document.querySelector("main").dataset.quizView="menu";
   active=null;
   const completed=progress.filter(p=>p.bestScore!==null).length;
   const score=progress.reduce((sum,p)=>sum+(p.bestScore??Math.max(p.score,p.priorBest??0)),0);
@@ -35,6 +36,7 @@ function menu(focus=false){
 function openSection(i){active=i;progress[i].finished?result(true):render(true)}
 function nav(){return '<div class="subnav"><button class="back" id="sections">All sections</button><span class="section-progress">Section '+(active+1)+' of '+lessons.length+'</span></div>'}
 function render(focus=false){
+  document.querySelector("main").dataset.quizView="question";
   const l=lessons[active],p=progress[active],q=l.questions[p.index],answered=p.selected!==null,total=l.questions.length;
   if(p.finished||!q){result(focus);return}
   root.innerHTML=nav()+'<div class="stats">'+stat('⚡',p.score*10,'Section XP','xp')+stat('🔥',p.streak,'Streak','fire')+stat('🏆',p.bestStreak,'Best streak','best')+'</div><div class="status"><span>Question '+(p.index+1)+' of '+total+'</span><span>'+p.score+' correct</span></div><div class="track" role="progressbar" aria-label="Section progress" aria-valuemin="0" aria-valuemax="'+total+'" aria-valuenow="'+(p.index+(answered?1:0))+'"><div class="bar" style="width:'+((p.index+(answered?1:0))/total*100)+'%"></div></div><article class="card"><span class="topic">'+l.emoji+' '+l.topic+'</span><h2 tabindex="-1">'+q.question+'</h2><div class="options">'+q.options.map((opt,i)=>'<button class="option '+(answered&&i===q.answer?'correct':answered&&i===p.selected?'wrong':'')+'" data-option="'+i+'" '+(answered?'disabled':'')+'><span class="letter">'+String.fromCharCode(65+i)+'</span><span>'+opt+'</span>'+(answered&&i===q.answer?'<span class="check" aria-label="Correct">✓</span>':answered&&i===p.selected?'<span class="check" aria-label="Incorrect">✕</span>':'')+'</button>').join('')+'</div>'+(answered?'<div class="feedback '+(p.selected===q.answer?'':'bad')+'" role="status"><strong>'+(p.selected===q.answer?(p.streak>=3?'On fire! 🔥 '+p.streak+' in a row!':'Nice! You got it ✨')+' <span class="reward">+10 XP</span>':'Not quite — now you know! 💡')+'</strong>'+q.why+'</div>':'')+'<button class="next" id="next" '+(answered?'':'disabled')+'>'+(p.index===total-1?'See section results':'Next question')+'</button></article>';
@@ -49,6 +51,7 @@ function render(focus=false){
   if(focus)focusHeading();
 }
 function result(focus=false){
+  document.querySelector("main").dataset.quizView="result";
   const l=lessons[active],p=progress[active],total=l.questions.length;
   const rank=p.score===total?'Academic weapon! 🧠':p.score>=Math.ceil(total*.7)?'Looking good! 😎':'Practice makes progress 🌱';
   root.innerHTML=nav()+'<article class="card result"><div class="result-emoji">🎉</div><h2>'+l.topic+' complete!</h2><div class="score">'+p.score+'/'+total+'</div><h2>'+rank+'</h2><div class="stats">'+stat('⚡',p.score*10,'XP earned','xp')+stat('🔥',p.bestStreak,'Best streak','fire')+stat('🏆',(p.bestScore??p.score)+'/'+total,'Best score','best')+'</div>'+(active<lessons.length-1?'<button class="next" id="nextLesson">Next section</button><button class="secondary" id="retry">Retry this section</button>':'<button class="next" id="allResults">All sections & results</button><button class="secondary" id="retry">Retry this section</button>')+'<a class="share" target="_blank" rel="noopener noreferrer" id="scoreShare">Share score on Telegram</a></article>';
@@ -58,5 +61,5 @@ function result(focus=false){
   root.querySelector('#scoreShare').href=shareUrl('I got '+p.score+'/'+total+' in '+l.topic+' with '+p.score*10+' XP! Try Midterm Survival 💜');
   if(focus)focusHeading();
 }
-if(new URLSearchParams(location.search).get("demo")==="rewards"){share.href='https://t.me/share/url?url='+encodeURIComponent(location.origin+location.pathname)+'&text='+encodeURIComponent("Try this English Writing quiz! 📚");renderRewardDemo()}else{save();menu();}
+if(new URLSearchParams(location.search).get("demo")==="rewards"){document.querySelector("main").dataset.quizView="demo";share.href='https://t.me/share/url?url='+encodeURIComponent(location.origin+location.pathname)+'&text='+encodeURIComponent("Try this English Writing quiz! 📚");renderRewardDemo()}else{save();menu();}
 
