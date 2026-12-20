@@ -20,3 +20,7 @@ For updates, edit the corresponding file and commit it. The Pages address stays 
 To preview the rewards, append ?demo=rewards to your hosted URL.
 
 Quiz progress is stored in each visitor's browser. It does not automatically move between different domains. No backend or API keys are required.
+
+
+## Optional class tracking
+The quiz keeps its existing browser-local progress. Students can voluntarily share an alias and their progress with the administrator; no login is required for students. The private admin dashboard is at admin.html. Its Supabase Auth login is separate from GitHub. Only a server-authorized administrator can read records; the public browser key cannot read submissions. Scores are self-reported and should not be used as official grades. Stopping sharing stops future sync, but previously submitted records remain.

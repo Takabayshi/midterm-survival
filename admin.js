@@ -1,0 +1,55 @@
+(() => {
+ const cfg=window.QUIZ_DATABASE,$=s=>document.querySelector(s);
+ const login=$('#login'),dash=$('#dashboard'),form=$('#login-form'),msg=$('#login-status'),dataStatus=$('#data-status');
+ let token=null,records=[],busy=false,expiration=0;
+ const sectionNames=['Clauses','Sentence structures','Comparison paragraphs','Opinion paragraphs','Paragraph coherence'];
+ async function api(path,options={},auth=false){
+   const headers={apikey:cfg.key,'Content-Type':'application/json',...(auth?{Authorization:'Bearer '+token}:{}),...(options.headers||{})};
+   const res=await fetch(cfg.url+path,{...options,headers,cache:'no-store'});
+   const value=await res.json().catch(()=>null);
+   if(!res.ok){const e=new Error(value?.msg||value?.message||value?.error_description||'Request failed. Please retry.');e.status=res.status;throw e}
+   return value;
+ }
+ function lock(on){busy=on;form.querySelectorAll('button').forEach(b=>b.disabled=on)}
+ function clean(){token=null;expiration=0;records=[];$('#rows').replaceChildren();dash.hidden=true;login.hidden=false;$('#password').value=''}
+ async function authenticate(signup){
+   if(busy||!form.reportValidity())return;
+   lock(true);msg.textContent=signup?'Creating login…':'Signing in…';
+   try{
+     const data=await api(signup?'/auth/v1/signup?redirect_to='+encodeURIComponent(location.origin+location.pathname):'/auth/v1/token?grant_type=password',{method:'POST',body:JSON.stringify({email:$('#email').value.trim(),password:$('#password').value})});
+     $('#password').value='';
+     if(signup){msg.textContent='If the address is eligible, check your inbox for a confirmation email. Confirm it, then return here and sign in.';return}
+     token=data.access_token;expiration=Date.now()+Math.max(0,(data.expires_in||3600)-30)*1000;
+     if(!token)throw Error('Sign-in did not return a session.');
+     if(await api('/rest/v1/rpc/is_quiz_admin',{method:'POST',body:'{}'},true)!==true)throw Error('This account is not authorized to view scores.');
+     login.hidden=true;dash.hidden=false;msg.textContent='';await load();
+   }catch(e){clean();msg.textContent=e.message}
+   finally{lock(false)}
+ }
+ function draw(){
+   const rows=$('#rows');rows.replaceChildren();
+   const query=$('#filter').value.trim().toLowerCase();
+   const filtered=records.filter(r=>r.nickname.toLowerCase().includes(query));
+   if(!filtered.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=9;td.textContent=records.length?'No matching nicknames.':'No students have shared progress yet.';tr.append(td);rows.append(tr);return;}
+   for(const r of filtered){
+     const tr=document.createElement('tr');
+     const cell=v=>{const td=document.createElement('td');td.textContent=String(v);tr.append(td);return td};
+     cell(r.nickname);cell(r.score+'/75');const a=cell(r.answered+'/75'),bar=document.createElement('div'),fill=document.createElement('span');bar.className='bar';fill.style.width=Math.max(0,Math.min(100,r.answered/75*100))+'%';bar.append(fill);a.append(bar);
+     cell(r.completed+'/5');cell(r.best_streak);cell(r.score*10);cell(r.completed===5?(r.score===75?'🐰 👑':'🐰'):'—');cell(new Date(r.submitted_at).toLocaleString());
+     const td=cell(''),details=document.createElement('details'),summary=document.createElement('summary'),list=document.createElement('div');summary.textContent='View sections';list.className='section-details';(Array.isArray(r.sections)?r.sections:[]).slice(0,5).forEach((s,i)=>{const item=document.createElement('div');item.textContent=sectionNames[i]+': '+String(s.score??0)+'/15, '+String(s.answered??0)+' answered'+(s.completed?' ✓':'');list.append(item)});details.append(summary,list);td.append(details);rows.append(tr);
+   }
+ }
+ async function load(){
+   if(!token||Date.now()>expiration){clean();msg.textContent='Session expired. Please sign in again.';return}
+   const refresh=$('#refresh');refresh.disabled=true;dataStatus.textContent='Loading progress…';
+   try{
+     const result=await api('/rest/v1/latest_quiz_progress?select=*&order=submitted_at.desc&limit=1000',{},true);
+     records=Array.isArray(result)?result:[];$('#students').textContent=records.length;$('#average').textContent=records.length?(records.reduce((a,r)=>a+r.score,0)/records.length).toFixed(1):'—';$('#finished').textContent=records.filter(r=>r.completed===5).length;$('#perfect').textContent=records.filter(r=>r.completed===5&&r.score===75).length;draw();dataStatus.textContent='Updated '+new Date().toLocaleTimeString()+(records.length===1000?' · Showing latest 1,000 browsers':'');
+   }catch(e){if(e.status===401||e.status===403){clean();msg.textContent='Session expired or not authorized.'}else{dataStatus.textContent=e.message}}
+   finally{refresh.disabled=false}
+ }
+ form.addEventListener('submit',e=>{e.preventDefault();authenticate(false)});$('#signup').onclick=()=>authenticate(true);
+ $('#refresh').onclick=load;$('#filter').oninput=draw;$('#logout').onclick=async()=>{const old=token;clean();msg.textContent='Signed out.';if(old)try{await fetch(cfg.url+'/auth/v1/logout',{method:'POST',headers:{apikey:cfg.key,Authorization:'Bearer '+old}})}catch{}};
+ // Discard any confirmation redirect tokens instead of persisting them.
+ if(location.hash)history.replaceState(null,'',location.pathname+location.search);
+})();

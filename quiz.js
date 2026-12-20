@@ -8,7 +8,7 @@ try{
   const raw=JSON.parse(current??localStorage.getItem('midterm-survival-sections-v1'));
   if(Array.isArray(raw)&&raw.length===lessons.length&&raw.every((p,i)=>p&&Number.isInteger(p.index)&&p.index>=0&&p.index<=lessons[i].questions.length&&Number.isInteger(p.score)&&p.score>=0&&p.score<=lessons[i].questions.length)) progress=current?raw:raw.map((p,i)=>({...p,finished:p.index===lessons[i].questions.length,bestScore:null,recordStreak:Math.max(p.recordStreak??0,p.bestStreak??0),priorBest:p.bestScore??0}));
 }catch{}
-function save(){try{localStorage.setItem(storageKey,JSON.stringify(progress))}catch{}}
+function save(){try{localStorage.setItem(storageKey,JSON.stringify(progress));window.dispatchEvent(new Event('quiz-progress-saved'))}catch{}}
 function shareUrl(msg){return 'https://t.me/share/url?url='+encodeURIComponent(location.href.split('#')[0])+'&text='+encodeURIComponent(msg)}
 share.href=shareUrl('Midterm survival! Try this English Writing revision quiz 📚');
 function stat(symbol,value,label,cls=''){return '<div class="stat '+cls+'"><span class="symbol" aria-hidden="true">'+symbol+'</span><div><b>'+value+'</b><small>'+label+'</small></div></div>'}
@@ -59,3 +59,4 @@ function result(focus=false){
   if(focus)focusHeading();
 }
 if(new URLSearchParams(location.search).get("demo")==="rewards"){share.href='https://t.me/share/url?url='+encodeURIComponent(location.origin+location.pathname)+'&text='+encodeURIComponent("Try this English Writing quiz! 📚");renderRewardDemo()}else{save();menu();}
+
