@@ -1,0 +1,47 @@
+/* Shared navigation, learning support, mode selector, and light/dark appearance. */
+.header-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.theme-toggle{font:700 13px/1.3 system-ui,sans-serif;white-space:nowrap;padding:8px 11px;color:#65449f;border:1px solid #ded3ed;background:#fff;border-radius:10px;cursor:pointer}
+.theme-toggle:hover{background:#f1e8fc}.theme-toggle:focus-visible{outline:3px solid #9174c8;outline-offset:3px}
+.mode-picker{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 11px}
+.mode-card{background:#fff;color:#352c46;display:flex;flex-direction:column;gap:4px;padding:14px 13px;text-align:left;border:1.5px solid #e3d9ee;border-radius:14px;min-height:110px}
+.mode-card:hover{border-color:#aa8fcf}.mode-card[aria-pressed="true"]{border:2px solid #8761bd;background:#f1eafa;padding:13.5px 12.5px;box-shadow:0 3px #e6d9f5}
+.mode-card b{font-size:16px;display:flex;align-items:center;justify-content:space-between;gap:8px}.mode-card small{font-size:13px;color:#706385;font-weight:600}.mode-card .mode-count{color:#6947a4;font-weight:750;font-size:13px}.mode-note{font-size:12px;color:#7d6f8b;margin:0 0 20px}
+.assist{margin:14px 0 16px;border:1px solid #ddd2f1;border-radius:14px;background:#faf7ff;overflow:hidden}
+.hint-button{display:flex;align-items:center;gap:10px;border:0;background:transparent;color:#62449a;text-align:left;width:100%;padding:11px 12px;font-weight:760}
+.hint-button>span:first-child{display:grid;place-items:center;flex:none;background:#eee3ff;width:33px;height:33px;border-radius:9px;font-size:19px}.hint-button .hint-verb{flex:1}.hint-button small{display:block;font-size:12px;color:#7f718c;font-weight:500}.hint-button>span:last-child{font-size:17px}
+.hint-content{padding:0 13px 13px}.hint-content p{font-size:14px;color:#554567;margin:7px 0 10px}.clue-detail{border-left:3px solid #9f82d6;padding:8px 10px;background:#f1eafa;border-radius:0 8px 8px 0;font-size:14px;color:#594775}
+.second-hint{background:white;border:1px solid #dacdec;border-radius:8px;padding:8px 11px;color:#65449f;font-weight:700;font-size:13px}
+.recap{padding:11px 12px;border-radius:10px;background:#f7f3fc;color:#635275;margin:12px 0 15px;font-size:14px}.recap b{display:block;margin-bottom:4px;color:#5d4486}
+.review{margin:15px 0;text-align:left}.review details{border:1px solid #e8dfee;background:#fff;border-radius:11px;padding:11px 13px;margin:8px 0}.review summary{cursor:pointer;color:#5c437f;font-weight:700;font-size:14px}.result .review details p{font-size:14px;margin:8px 0}
+[data-theme=dark]{color-scheme:dark;--toy-ink:#f1e8df;--toy-muted:#c3b4a8;--toy-paper:#28232a;--toy-line:#463b43}
+[data-theme=dark] body{background:#17141f;color:#f3effa}
+[data-theme=dark] .brand{color:#d4bdf8}
+[data-theme=dark] .theme-toggle,[data-theme=dark] .share,[data-theme=dark] .admin,[data-theme=dark] .back,[data-theme=dark] .secondary,[data-theme=dark] .progress-share button{background:#272130;color:#d9c4f8;border-color:#4d3d62}
+[data-theme=dark] .theme-toggle:hover,[data-theme=dark] .back:hover{background:#3c2f4d}
+[data-theme=dark] .hero p,[data-theme=dark] .heading span,[data-theme=dark] .subject .meta,[data-theme=dark] .subject-footer,[data-theme=dark] .mode-note,[data-theme=dark] .status,[data-theme=dark] .section-progress,[data-theme=dark] .menu-title span,[data-theme=dark] .score-note,[data-theme=dark] .foot,[data-theme=dark] .result p,[data-theme=dark] .progress-share p,[data-theme=dark] .progress-share label,[data-theme=dark] .login p,[data-theme=dark] .muted,[data-theme=dark] th,[data-theme=dark] .stat small,[data-theme=dark] .metric span,[data-theme=dark] .section-details{color:#c1b4d0}
+[data-theme=dark] .mode-card,[data-theme=dark] .section-button,[data-theme=dark] .card,[data-theme=dark] .metric,[data-theme=dark] .subject,[data-theme=dark] .collection-banner,[data-theme=dark] .progress-share{background:#272130;color:#f4effa;border-color:#42354f;box-shadow:none}
+[data-theme=dark] .subject.active{border-color:#69517e;box-shadow:0 3px #382b49}
+[data-theme=dark] .upcoming .subject-footer{border-top-color:#42354f}
+[data-theme=dark] .mode-card[aria-pressed=true]{background:#392d4b;border-color:#bd9ce9;box-shadow:0 3px #5a4671}
+[data-theme=dark] .mode-card small,[data-theme=dark] .section-info small,[data-theme=dark] .collection-banner small{color:#c7b7d7}
+[data-theme=dark] .mode-card .mode-count,[data-theme=dark] .section-action,[data-theme=dark] .collection-link,[data-theme=dark] .collection-banner .collection-count,[data-theme=dark] .admin-link,[data-theme=dark] a,[data-theme=dark] .status{color:#d4b9fa}
+[data-theme=dark] .topic,[data-theme=dark] .logo{background:#423151;color:#e0c9fb}
+[data-theme=dark] .stat{color:#e1d5e7;border-color:#513f56;background:#2d263a}
+[data-theme=dark] .stat.xp{background:#3e3623;border-color:#5f5230}[data-theme=dark] .stat.fire{background:#3d2a24;border-color:#5f4236}[data-theme=dark] .stat.best{background:#392c4e;border-color:#54406b}
+[data-theme=dark] .stat b,[data-theme=dark] .metric strong,[data-theme=dark] .score{color:#e0c6ff}
+[data-theme=dark] .track,[data-theme=dark] .progress-track,[data-theme=dark] .bar{background:#40344d}[data-theme=dark] .track .bar{background:#ad88de}
+[data-theme=dark] .option{background:#292332;color:#f5f0fa;border-color:#473956}[data-theme=dark] .option:not(:disabled):hover{background:#392d4b;border-color:#a083ca}
+[data-theme=dark] .letter{background:#453754;color:#dfcef1}[data-theme=dark] .option.correct{background:#213f30;border-color:#6dbb84;color:#c3f6d2}[data-theme=dark] .option.correct .letter{background:#365c43;color:#e0f8e5}[data-theme=dark] .option.wrong{background:#4a292e;border-color:#d78088;color:#ffd6d9}[data-theme=dark] .option.wrong .letter{background:#713d45;color:#ffd9dc}
+[data-theme=dark] .assist{background:#32283f;border-color:#503d64}[data-theme=dark] .hint-button{color:#e0c7ff}[data-theme=dark] .hint-button>span:first-child{background:#4d3967}[data-theme=dark] .hint-button small,[data-theme=dark] .hint-content p{color:#cdbedb}[data-theme=dark] .clue-detail,[data-theme=dark] .recap{background:#3d304c;color:#ddceee;border-color:#b08adf}[data-theme=dark] .recap b{color:#e2c8ff}[data-theme=dark] .second-hint{background:#272130;color:#e0c8fa;border-color:#65517d}
+[data-theme=dark] .feedback,[data-theme=dark] .overview-end{background:#233e2d;color:#cdf4d5}[data-theme=dark] .feedback.bad{background:#493429;color:#ffddb7}
+[data-theme=dark] .next,[data-theme=dark] .start,[data-theme=dark] .progress-share form button,[data-theme=dark] button.primary{background:#a789d7;color:#21162f;box-shadow:0 4px #705298}
+[data-theme=dark] .next:disabled{background:#453852;color:#a998ba;box-shadow:none}
+[data-theme=dark] .review details{background:#2d2538;border-color:#4b3c59}[data-theme=dark] .review summary{color:#e0cbff}[data-theme=dark] input,[data-theme=dark] select{background:#292332!important;color:#f4effa!important;border-color:#59466b!important}
+[data-theme=dark] th,[data-theme=dark] td{border-color:#42354f}[data-theme=dark] .table-scroll summary{color:#d4b9fa}
+[data-theme=dark] .collection-page h1,[data-theme=dark] .collection-progress b,[data-theme=dark] .collection-page p,[data-theme=dark] .collection-page .back-link,[data-theme=dark] .collection-progress .line,[data-theme=dark] .collection-progress #opened-count,[data-theme=dark] .series-name{color:#e1d4c7}
+[data-theme=dark] .collection-progress,[data-theme=dark] .toy-card,[data-theme=dark] .collectible-panel>.toy-card,[data-theme=dark] #figure-dialog{background:#28232a;border-color:#4e414c;color:#f1e8df}
+[data-theme=dark] .toy-info h3,[data-theme=dark] .reveal-info h2{color:#f1e8df}[data-theme=dark] .toy-info p,[data-theme=dark] .reveal-info p,[data-theme=dark] .collectible-panel-heading p{color:#cfbfce}
+[data-theme=dark] .toy-button{background:#3b303b;color:#efdfd0;border-color:#6d5663}[data-theme=dark] .toy-button.primary{background:#bfa17c;color:#2e2020}
+[data-theme=dark] .demo-notice,[data-theme=dark] .secret-notice{background:#483a28;color:#f4d8a3;border-color:#765d3e}
+[data-theme=dark] .collection-meter-track{background:#453752}
+@media(max-width:420px){header .header-actions{gap:5px}.theme-toggle{padding:7px 8px;font-size:12px}.header-actions .share,.header-actions .admin{padding:7px 8px;font-size:12px}.mode-card{padding:11px 10px;min-height:102px}.mode-card[aria-pressed=true]{padding:10.5px 9.5px}.mode-card small{font-size:12px}}

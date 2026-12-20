@@ -34,7 +34,7 @@
     const ready=earned&&!revealed&&!preview, mystery=toy.id==='secret';
     const status=preview&&revealed?'Preview':revealed?'Collected':ready?'Ready to open':mystery?'Secret edition':toy.href?'Locked':'Coming soon';
     const title=revealed?toy.toy:mystery?'Secret collectible':toy.short+' box';
-    const detail=revealed?toy.name:mystery?'Complete all five subjects':toy.name;
+    const detail=revealed?toy.name:mystery?'Complete all five subjects in Hard mode':toy.name;
     const actions=compact?'':(ready?'<button class="toy-button primary" data-open="'+toy.id+'" type="button">Unbox <span aria-hidden="true">✧</span></button>':revealed?'<button class="toy-button" data-view="'+toy.id+'" type="button">View figure</button>':!preview&&toy.href?'<a class="toy-button" href="'+toy.href+'">Practice subject</a>':'');
     return '<article id="collect-'+toy.id+'" class="toy-card '+toy.kind+' '+(revealed?'revealed':ready?'ready':'locked')+'"><div class="toy-stage">'+(revealed?art(toy):box(toy,ready))+'<span class="toy-status">'+status+'</span></div><div class="toy-info"><h3>'+title+'</h3><p>'+detail+'</p>'+actions+'</div></article>';
   }
@@ -42,7 +42,7 @@
     const subject=subjects.find(s=>s.id===id);if(!subject)return '';
     const s=state(id,progress),earned=s.unlocked[subjects.indexOf(subject)],claimed=earned&&opened.has(id);
     const title=claimed?'Your collectible':earned?'You earned a blind box!':'Your subject reward';
-    const detail=claimed?'Your figure is saved in the collection.':earned?'You finished every section. Open your box to reveal your figure.':'Finish every section to earn a box. No perfect score needed.';
+    const detail=claimed?'Your figure is saved in the collection.':earned?'You finished every Hard-mode section. Open your box to reveal your figure.':'Finish every Hard-mode section to earn a box. No perfect score needed.';
     return '<section class="collectible-panel'+(mini?' is-mini':'')+'" aria-label="Subject collectible"><div class="collectible-panel-heading"><div><h2>'+title+'</h2><p>'+detail+'</p></div><a class="collection-link" href="collection.html#collect-'+id+'">'+(earned&&!claimed?'Open box ✧':'View collection →')+'</a></div>'+card(subject,earned,false,true)+(s.secret&&!opened.has('secret')?'<a class="secret-notice" href="collection.html#collect-secret">✦ All five complete. Your secret box is ready!</a>':'')+'</section>';
   }
   const preview=new URLSearchParams(location.search).get('demo')==='rewards';

@@ -3,7 +3,7 @@
  const login=$('#login'),dash=$('#dashboard'),form=$('#login-form'),msg=$('#login-status'),dataStatus=$('#data-status');
  let token=null,records=[],busy=false,expiration=0;
  const subjects={writing:{collectible:'The Storykeeper',total:75,count:5,view:'latest_quiz_progress',names:['Clauses','Sentence structures','Comparison paragraphs','Opinion paragraphs','Paragraph coherence']},marketing:{collectible:'The Signal Scout',total:60,count:4,view:'latest_marketing_progress',names:['Digital Marketing & Funnel','Branding & Brand Positioning','Market Research & Customer Persona','Developing a Content Calendar']}};
- let subject=subjects.writing;
+ subjects.writingEasy={...subjects.writing,total:40,per:8,collectible:null,view:'latest_easy_quiz_progress',filter:'&subject=eq.writing'};subjects.marketingEasy={...subjects.marketing,total:32,per:8,collectible:null,view:'latest_easy_quiz_progress',filter:'&subject=eq.marketing'};subjects.writing.per=15;subjects.marketing.per=15;let subject=subjects.writing;
  async function api(path,options={},auth=false){
    const headers={apikey:cfg.key,'Content-Type':'application/json',...(auth?{Authorization:'Bearer '+token}:{}),...(options.headers||{})};
    const res=await fetch(cfg.url+path,{...options,headers,cache:'no-store'});
@@ -36,15 +36,15 @@
      const tr=document.createElement('tr');
      const cell=v=>{const td=document.createElement('td');td.textContent=String(v);tr.append(td);return td};
      cell(r.nickname);cell(r.score+'/'+subject.total);const a=cell(r.answered+'/'+subject.total),bar=document.createElement('div'),fill=document.createElement('span');bar.className='bar';fill.style.width=Math.max(0,Math.min(100,r.answered/subject.total*100))+'%';bar.append(fill);a.append(bar);
-     cell(r.completed+'/'+subject.count);cell(r.best_streak);cell(r.score*10);cell(r.completed===subject.count?subject.collectible:'—');cell(new Date(r.submitted_at).toLocaleString());
-     const td=cell(''),details=document.createElement('details'),summary=document.createElement('summary'),list=document.createElement('div');summary.textContent='View sections';list.className='section-details';(Array.isArray(r.sections)?r.sections:[]).slice(0,subject.count).forEach((s,i)=>{const item=document.createElement('div');item.textContent=subject.names[i]+': '+String(s.score??0)+'/15, '+String(s.answered??0)+' answered'+(s.completed?' ✓':'');list.append(item)});details.append(summary,list);td.append(details);rows.append(tr);
+     cell(r.completed+'/'+subject.count);cell(r.best_streak);cell(r.score*10);cell(r.completed===subject.count&&subject.collectible?subject.collectible:'—');cell(new Date(r.submitted_at).toLocaleString());
+     const td=cell(''),details=document.createElement('details'),summary=document.createElement('summary'),list=document.createElement('div');summary.textContent='View sections';list.className='section-details';(Array.isArray(r.sections)?r.sections:[]).slice(0,subject.count).forEach((s,i)=>{const item=document.createElement('div');item.textContent=subject.names[i]+': '+String(s.score??0)+'/'+subject.per+', '+String(s.answered??0)+' answered'+(s.completed?' ✓':'');list.append(item)});details.append(summary,list);td.append(details);rows.append(tr);
    }
  }
  async function load(){
    if(!token||Date.now()>expiration){clean();msg.textContent='Session expired. Please sign in again.';return}
    const refresh=$('#refresh'),selector=$('#subject');refresh.disabled=true;selector.disabled=true;dataStatus.textContent='Loading progress…';
    try{
-     const result=await api('/rest/v1/'+subject.view+'?select=*&order=submitted_at.desc&limit=1000',{},true);
+     const result=await api('/rest/v1/'+subject.view+'?select=*&order=submitted_at.desc&limit=1000'+(subject.filter||''),{},true);
      records=Array.isArray(result)?result:[];$('#students').textContent=records.length;$('#average').textContent=records.length?(records.reduce((a,r)=>a+r.score,0)/records.length).toFixed(1):'—';$('#finished').textContent=records.filter(r=>r.completed===subject.count).length;$('#perfect').textContent=records.filter(r=>r.completed===subject.count&&r.score===subject.total).length;draw();dataStatus.textContent='Updated '+new Date().toLocaleTimeString()+(records.length===1000?' · Showing latest 1,000 browsers':'');
    }catch(e){if(e.status===401||e.status===403){clean();msg.textContent='Session expired or not authorized.'}else{dataStatus.textContent=e.message}}
    finally{refresh.disabled=false;selector.disabled=false}
