@@ -1,13 +1,16 @@
-/* Rewards are derived from the original browser-local quiz records, not from new counters. */
+/* Earned status is derived from original quiz records. Opening a box never modifies quiz progress. */
 (() => {
   const subjects=[
-    {id:'writing',name:'Applied Academic Writing',toy:'The Storykeeper',key:'midterm-survival-sections-v2',sections:5,questions:15,href:'writing.html',kind:'story',prop:'BOOK',icon:'▤'},
-    {id:'ai',name:'AI in Office Application and Business',toy:'The Little Inventor',key:'midterm-survival-ai-v1',sections:null,questions:null,href:null,kind:'inventor',prop:'IDEA',icon:'✦'},
-    {id:'finance',name:'Financial Literacy',toy:'The Coin Gardener',key:'midterm-survival-finance-v1',sections:null,questions:null,href:null,kind:'gardener',prop:'COIN',icon:'●'},
-    {id:'marketing',name:'Introduction to Digital Marketing',toy:'The Signal Scout',key:'midterm-survival-marketing-v1',sections:4,questions:15,href:'marketing.html',kind:'scout',prop:'SIGNAL',icon:'◈'},
-    {id:'philosophy',name:'Moral Philosophy',toy:'The Quiet Thinker',key:'midterm-survival-philosophy-v1',sections:null,questions:null,href:null,kind:'thinker',prop:'MOON',icon:'☾'}
+    {id:'writing',name:'Applied Academic Writing',short:'Writing',toy:'The Storykeeper',key:'midterm-survival-sections-v2',sections:5,questions:15,href:'writing.html',kind:'story',lore:'Carries a book of unfinished stories, waiting for someone brave enough to write the next chapter.'},
+    {id:'ai',name:'AI in Office Application and Business',short:'AI & Business',toy:'The Little Inventor',key:'midterm-survival-ai-v1',sections:null,questions:null,href:null,kind:'inventor',lore:'Collects curious ideas, lost screws and impossible little inventions.'},
+    {id:'finance',name:'Financial Literacy',short:'Financial Literacy',toy:'The Coin Gardener',key:'midterm-survival-finance-v1',sections:null,questions:null,href:null,kind:'gardener',lore:'Plants tiny seeds and patiently watches them grow into something precious.'},
+    {id:'marketing',name:'Introduction to Digital Marketing',short:'Digital Marketing',toy:'The Signal Scout',key:'midterm-survival-marketing-v1',sections:4,questions:15,href:'marketing.html',kind:'scout',lore:'Follows signals beyond the horizon, looking for stories worth sharing.'},
+    {id:'philosophy',name:'Moral Philosophy',short:'Moral Philosophy',toy:'The Quiet Thinker',key:'midterm-survival-philosophy-v1',sections:null,questions:null,href:null,kind:'thinker',lore:'Sits with a little lantern and the questions that do not have easy answers.'}
   ];
-  const secret={id:'secret',name:'Finish all five subjects',toy:'The Nightlight',kind:'secret',prop:'STAR',icon:'✧'};
+  const secret={id:'secret',name:'All five subjects',short:'Secret edition',toy:'The Night Wanderer',kind:'secret',lore:'For the one who crossed every little world. A light to carry into whatever comes next.'};
+  const openKey='midterm-survival-opened-collectibles-v1';
+  let opened=new Set();
+  try{const raw=JSON.parse(localStorage.getItem(openKey)||'[]');if(Array.isArray(raw))opened=new Set(raw.filter(id=>[...subjects,secret].some(s=>s.id===id)))}catch{}
   function complete(subject,override){
     if(!subject?.sections||!subject.questions)return false;
     try{
@@ -17,38 +20,65 @@
   }
   function state(overrideId,overrideProgress){
     const unlocked=subjects.map(s=>complete(s,s.id===overrideId?overrideProgress:undefined));
-    return {unlocked,count:unlocked.filter(Boolean).length,secret:unlocked.every(Boolean)};
+    const count=unlocked.filter(Boolean).length,all=unlocked.every(Boolean);
+    const claimed=subjects.filter((s,i)=>unlocked[i]&&opened.has(s.id)).length;
+    return {unlocked,count,secret:all,claimed,ready:count-claimed+(all&&!opened.has('secret')?1:0)};
   }
-  function figurine(toy){
-    return '<div class="toy-figure" aria-hidden="true"><i class="toy-floor"></i><i class="toy-foot left"></i><i class="toy-foot right"></i><i class="toy-body"></i><i class="toy-arm left"></i><i class="toy-arm right"></i><i class="toy-head"></i><i class="toy-hair"></i><i class="toy-hat"></i><i class="toy-ear left"></i><i class="toy-ear right"></i><i class="toy-face"><i class="toy-eye left"></i><i class="toy-eye right"></i><i class="toy-blush left"></i><i class="toy-blush right"></i><i class="toy-mouth"></i></i><i class="toy-charm">'+toy.icon+'</i></div>';
+  const art=toy=>'<div class="figure-art '+toy.kind+'" role="img" aria-label="'+toy.toy+' art toy"></div>';
+  function box(toy,ready){
+    const kind=toy.id==='secret'?'secret':toy.kind;
+    return '<div class="box-stage '+kind+' '+(ready?'box-ready':'')+'" aria-hidden="true"><div class="box-shadow"></div><div class="blind-box"><div class="box-front"><span class="box-brand">little<br>wanderers</span><span class="box-symbol">'+(toy.id==='secret'?'✦':'?')+'</span><span class="box-series">'+(toy.id==='secret'?'SECRET EDITION':toy.short)+'</span></div></div></div>';
   }
-  function card(toy,unlocked,preview=false,showAction=true){
-    const mystery=toy.id==='secret'&&!unlocked;
-    const status=unlocked?(preview?'PREVIEW':'Collected'):mystery?'Mystery':toy.href?'Locked':'Coming soon';
-    const art=mystery?'<div class="mystery-box" aria-hidden="true"><span>?</span></div>':figurine(toy);
-    const label=mystery?'Secret collectible':toy.toy;
-    const detail=mystery?'Complete all five subjects to reveal it.':toy.id==='secret'?'All five subjects complete!':toy.name;
-    const action=!unlocked&&toy.href&&!preview&&showAction?'<a class="toy-action" href="'+toy.href+'">Practice subject →</a>':'';
-    return '<article class="toy-card '+(unlocked?'is-unlocked':'is-locked')+' '+(mystery?'mystery':toy.kind)+'"><div class="toy-stage"><span class="toy-status">'+status+'</span>'+art+(unlocked?'<span class="toy-shine" aria-hidden="true">✧</span>':'')+'</div><div class="toy-info"><h3>'+label+'</h3><p>'+detail+'</p>'+action+'</div></article>';
+  function card(toy,earned,preview=false,compact=false){
+    const revealed=preview&&toy.id!=='secret'||earned&&opened.has(toy.id)&&!preview;
+    const ready=earned&&!revealed&&!preview, mystery=toy.id==='secret';
+    const status=preview&&revealed?'Preview':revealed?'Collected':ready?'Ready to open':mystery?'Secret edition':toy.href?'Locked':'Coming soon';
+    const title=revealed?toy.toy:mystery?'Secret collectible':toy.short+' box';
+    const detail=revealed?toy.name:mystery?'Complete all five subjects':toy.name;
+    const actions=compact?'':(ready?'<button class="toy-button primary" data-open="'+toy.id+'" type="button">Unbox <span aria-hidden="true">✧</span></button>':revealed?'<button class="toy-button" data-view="'+toy.id+'" type="button">View figure</button>':!preview&&toy.href?'<a class="toy-button" href="'+toy.href+'">Practice subject</a>':'');
+    return '<article id="collect-'+toy.id+'" class="toy-card '+toy.kind+' '+(revealed?'revealed':ready?'ready':'locked')+'"><div class="toy-stage">'+(revealed?art(toy):box(toy,ready))+'<span class="toy-status">'+status+'</span></div><div class="toy-info"><h3>'+title+'</h3><p>'+detail+'</p>'+actions+'</div></article>';
   }
   function subjectPanel(id,progress,mini=false){
     const subject=subjects.find(s=>s.id===id);if(!subject)return '';
-    const s=state(id,progress),unlocked=s.unlocked[subjects.indexOf(subject)];
-    return '<section class="collectible-panel'+(mini?' is-mini':'')+'" aria-label="Subject collectible"><div class="collectible-panel-heading"><div><h2>'+ (unlocked?'Collectible unlocked!':'Your subject collectible')+'</h2><p>'+(unlocked?'You finished every section. Your collectible is yours!':'Finish every section to collect '+subject.toy+'. No perfect score needed.')+'</p></div><a class="collection-link" href="collection.html">Collection · '+s.count+'/5 →</a></div>'+card(subject,unlocked,false,false)+(s.secret?'<a class="secret-notice" href="collection.html">✦ Your secret collectible is unlocked. Reveal it in your collection!</a>':'')+'</section>';
+    const s=state(id,progress),earned=s.unlocked[subjects.indexOf(subject)],claimed=earned&&opened.has(id);
+    const title=claimed?'Your collectible':earned?'You earned a blind box!':'Your subject reward';
+    const detail=claimed?'Your figure is saved in the collection.':earned?'You finished every section. Open your box to reveal your figure.':'Finish every section to earn a box. No perfect score needed.';
+    return '<section class="collectible-panel'+(mini?' is-mini':'')+'" aria-label="Subject collectible"><div class="collectible-panel-heading"><div><h2>'+title+'</h2><p>'+detail+'</p></div><a class="collection-link" href="collection.html#collect-'+id+'">'+(earned&&!claimed?'Open box ✧':'View collection →')+'</a></div>'+card(subject,earned,false,true)+(s.secret&&!opened.has('secret')?'<a class="secret-notice" href="collection.html#collect-secret">✦ All five complete. Your secret box is ready!</a>':'')+'</section>';
   }
+  const preview=new URLSearchParams(location.search).get('demo')==='rewards';
   function renderCollection(){
     const target=document.querySelector('#collection-shelf');if(!target)return;
-    const preview=new URLSearchParams(location.search).get('demo')==='rewards';
     const s=state();
-    document.querySelector('#collection-count').textContent=s.count+'/5';
+    document.querySelector('#collection-count').textContent=s.count+'/5 earned';
+    document.querySelector('#opened-count').textContent=s.claimed+'/5 opened';
     document.querySelector('#collection-meter').style.width=s.count/5*100+'%';
     document.querySelector('#collection-meter-track').setAttribute('aria-valuenow',s.count);
-    if(preview) document.querySelector('#demo-note').hidden=false;
-    target.innerHTML=subjects.map((subject,i)=>card(subject,preview||s.unlocked[i],preview)).join('')+card(secret,s.secret);
-    const status=document.querySelector('#secret-state');status.textContent=s.secret?'Secret unlocked!':'Secret locked · '+(5-s.count)+' subject'+(5-s.count===1?'':'s')+' left';
-    document.querySelector('#collection-caption').textContent=s.secret?'Your collection is complete. Congratulations!':'One collectible per completed subject. Finish all five to unlock the mystery.';
+    document.querySelector('#demo-note').hidden=!preview;
+    target.innerHTML=subjects.map((subject,i)=>card(subject,s.unlocked[i],preview)).join('')+card(secret,s.secret&&!preview,preview);
+    const status=document.querySelector('#secret-state');
+    status.textContent=s.secret?(opened.has('secret')?'Secret collected':'Secret box ready'):'Secret locked · '+(5-s.count)+' subject'+(5-s.count===1?'':'s')+' left';
+    document.querySelector('#collection-caption').textContent=s.secret?'Every subject finished. The rare edition is yours.':s.ready?'You have '+s.ready+' unopened '+(s.ready===1?'box':'boxes')+' waiting.':'Five little worlds to explore. One mystery to discover.';
   }
-  const counter=document.querySelector('#collection-link-count');if(counter)counter.textContent=state().count+'/5';
+  const dialog=document.querySelector('#figure-dialog');
+  let returnFocus=null;
+  function show(id,claim){
+    const toy=[...subjects,secret].find(s=>s.id===id);if(!toy||!dialog)return;
+    const s=state(),earned=id==='secret'?s.secret:s.unlocked[subjects.indexOf(toy)];
+    if(claim){
+      if(preview||!earned||opened.has(id))return;
+      opened.add(id);try{localStorage.setItem(openKey,JSON.stringify([...opened]))}catch{}
+    }else if(!(preview&&id!=='secret')&&!(earned&&opened.has(id)))return;
+    returnFocus=id;
+    dialog.querySelector('#figure-content').innerHTML='<div class="reveal-art '+(claim?'new-reveal':'')+'">'+art(toy)+'</div><div class="reveal-info"><span class="reveal-label">'+(preview?'Series preview':claim?'New collectible unlocked':id==='secret'?'Secret edition':'Collected')+'</span><h2 id="figure-title">'+toy.toy+'</h2><p>'+toy.lore+'</p><p class="reveal-subject">'+toy.name+'</p><button type="button" class="toy-button primary" id="close-figure">Back to collection</button></div>';
+    renderCollection();
+    dialog.showModal();dialog.querySelector('#close-figure').focus();
+  }
+  if(dialog){
+    document.querySelector('#collection-shelf').addEventListener('click',e=>{const b=e.target.closest('[data-open],[data-view]');if(b)show(b.dataset.open||b.dataset.view,!!b.dataset.open)});
+    dialog.addEventListener('click',e=>{if(e.target===dialog||e.target.closest('#close-figure'))dialog.close()});
+    dialog.addEventListener('close',()=>{if(returnFocus)document.querySelector('[data-view="'+returnFocus+'"]')?.focus()});
+  }
+  const counter=document.querySelector('#collection-link-count');if(counter){const s=state();counter.textContent=s.ready?s.ready+' to open':s.count+'/5';}
   window.StudyCollection={subjects,state,complete,subjectPanel,renderCollection};
   renderCollection();
 })();

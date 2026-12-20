@@ -31,3 +31,7 @@ The homepage now lists five subjects (Code of Conduct excluded). Applied Academi
 
 ## Collectibles
 The shared collection shelf at collection.html derives unlocks from completed sections in the existing browser-local quiz records. Each fully completed subject unlocks one original figure, regardless of score; finishing all five reveals the secret figure. Retrying sections preserves best scores and the collectible. No separate reward data or login is required. The three unpublished subjects must be configured in collection.js with their actual progress keys, section counts, questions per section, and page links when their quizzes are added. The demo displays the five regular figures as a preview, never edits progress, and does not reveal the secret unless it is earned. Admin reports show the per-subject collectible; the entire collection is local to the browser.
+
+
+### Little Wanderers series
+Each subject earns a sealed blind box based on original quiz completion data. Open it on the collection shelf to reveal an original illustrated art toy and short character story. The rare box becomes available only after all five subjects are complete. Opened boxes are stored in `midterm-survival-opened-collectibles-v1` in browser local storage; no quiz progress is modified. The preview shows the five regular figures without changing real unlocks. Artwork is an original generated contact sheet, delivered as a compressed WebP asset. Like the quizzes, this is a local practice experience, not a server-validated competition.
