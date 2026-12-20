@@ -20,6 +20,7 @@ for(const level of ['easy','hard']){
  }catch{}
 }
 for(const level of ['easy','hard'])saved[level].forEach((p,i)=>p.wrong.forEach(j=>{const q=banks[level][i].questions[j];if(q)StudyMemory.importWrong(subject,level,q.id)}));
+window.StudyFocus.initialize(subject);
 let mode=saved.hard.some(p=>p.index>0||p.selected!==null||p.bestScore!==null)?'hard':'easy';
 try{const remembered=localStorage.getItem(modeKey);if(remembered==='easy'||remembered==='hard')mode=remembered}catch{}
 let lessons=banks[mode],progress=saved[mode],active=null;
@@ -42,31 +43,33 @@ function menu(focus=false){
   const best=Math.max(...progress.map(p=>Math.max(p.recordStreak,p.bestStreak)));
   const total=lessons.reduce((sum,l)=>sum+l.questions.length,0);
   const colors=['#e9dfff','#fff0cd','#dff4e7','#ffe2ef','#dceeff'];
-  root.innerHTML=modePicker()+'<div class="stats">'+stat('⚡',score*10,'Best total XP','xp')+stat('🔥',best,'Best streak','fire')+stat('📚',completed+'/'+lessons.length,'Completed','best')+'</div><div class="menu-title"><h2>Choose a section</h2><span>'+lessons[0].questions.length+' questions each</span></div><div class="section-list">'+lessons.map((l,i)=>{
+  const last=window.StudyFocus.last(subject);
+  root.innerHTML=(last?'<button id="continue-section" class="continue-section"><span><b>Continue studying</b><small>'+esc(banks[last.mode][last.section].topic)+' · '+(last.mode==='easy'?'Easy':'Hard')+'</small></span><span aria-hidden="true">→</span></button>':'')+modePicker()+'<div class="stats">'+stat('⚡',score*10,'Best total XP','xp')+stat('🔥',best,'Best streak','fire')+stat('📚',completed+'/'+lessons.length,'Completed','best')+'</div><div class="menu-title"><h2>Choose a section</h2><span>'+lessons[0].questions.length+' questions each</span></div><div class="section-list">'+lessons.map((l,i)=>{
     const p=progress[i],started=p.index>0||p.selected!==null;
     const detail=p.bestScore!==null?'Best: '+p.bestScore+'/'+l.questions.length+(p.finished?'':' · In progress'):started?(p.index+(p.selected!==null?1:0))+'/'+l.questions.length+' answered':'Not started';
     const action=p.finished?'Results':started?'Resume':'Start';
     return '<button class="section-button" data-section="'+i+'"><span class="section-icon" style="--tint:'+colors[i]+'" aria-hidden="true">'+l.emoji+'</span><span class="section-info"><b>'+l.topic+'</b><small>'+detail+'</small></span><span class="section-action">'+action+'</span></button>'
   }).join('')+'</div><p class="score-note">Earn 10 XP for each correct answer. Keep getting answers right to build your streak!</p>'+(completed===lessons.length?'<div class="overview-end"><div><strong>All sections complete! 🎉</strong><br>Best total: '+score+'/'+total+' · '+score*10+' XP</div><a target="_blank" rel="noopener noreferrer" id="totalShare">Share score</a></div>':'');
   root.innerHTML+=window.StudyTools?.menuHTML(subject)||'';root.innerHTML+=StudyCollection.subjectPanel(subject,saved.hard);window.StudyTools?.bindMenu();root.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
+  const resume=root.querySelector('#continue-section');if(resume)resume.onclick=()=>{setMode(last.mode);openSection(last.section)};
   root.querySelectorAll('[data-section]').forEach(b=>b.onclick=()=>openSection(Number(b.dataset.section)));
   const totalShare=root.querySelector('#totalShare');if(totalShare)totalShare.href=shareUrl('I finished '+subjectName+' ('+mode+' mode) with '+score+'/'+total+' and '+score*10+' XP! 💜');
   if(focus)focusHeading();
 }
-function openSection(i){active=i;progress[i].finished?result(true):render(true)}
+function openSection(i){active=i;window.StudyFocus.remember(subject,mode,i);progress[i].finished?result(true):render(true)}
 function nav(){return '<div class="subnav"><button class="back" id="sections">All sections</button><span class="section-progress">'+(mode==='easy'?'Easy':'Hard')+' mode · Section '+(active+1)+' of '+lessons.length+'</span></div>'}
 function render(focus=false){
   document.querySelector("main").dataset.quizView="question";
-  const l=lessons[active],p=progress[active],q=l.questions[p.index],answered=p.selected!==null,total=l.questions.length;
+  const l=lessons[active],p=progress[active],q=l.questions[p.index],answered=p.selected!==null,total=l.questions.length;window.StudyFocus.remember(subject,mode,active);
   if(p.finished||!q){result(focus);return}
-  root.innerHTML=nav()+'<div class="stats">'+stat('⚡',p.score*10,'Section XP','xp')+stat('🔥',p.streak,'Streak','fire')+stat('💡',p.assisted,'Hints used','best')+'</div><div class="status"><span>Question '+(p.index+1)+' of '+total+'</span><span>'+p.score+' correct</span></div><div class="track" role="progressbar" aria-label="Section progress" aria-valuemin="0" aria-valuemax="'+total+'" aria-valuenow="'+(p.index+(answered?1:0))+'"><div class="bar" style="width:'+((p.index+(answered?1:0))/total*100)+'%"></div></div><article class="card"><span class="topic">'+l.emoji+' '+l.topic+'</span><h2 tabindex="-1">'+esc(q.question)+'</h2>'+(!answered?hintPanel(p,q):'')+'<div class="options">'+q.options.map((opt,i)=>'<button class="option '+(answered&&i===q.answer?'correct':answered&&i===p.selected?'wrong':'')+'" data-option="'+i+'" '+(answered?'disabled':'')+'><span class="letter">'+String.fromCharCode(65+i)+'</span><span>'+esc(opt)+'</span>'+(answered&&i===q.answer?'<span class="check" aria-label="Correct">✓</span>':answered&&i===p.selected?'<span class="check" aria-label="Incorrect">✕</span>':'')+'</button>').join('')+'</div>'+(answered?'<div class="feedback '+(p.selected===q.answer?'':'bad')+'" role="status"><strong>'+(p.selected===q.answer?(p.streak>=3?'On fire! 🔥 '+p.streak+' in a row!':'Correct!')+' <span class="reward">+10 XP</span>':'Not quite. Here is why:')+'</strong>'+esc(q.why)+'</div><div class="recap"><b>Remember with an example</b>'+esc(q.hint[2])+'</div>':'')+'<button class="next" id="next" '+(answered?'':'disabled')+'>'+(p.index===total-1?'See section results':'Next question')+'</button></article>';
-  bind('sections',()=>menu(true));
+  root.innerHTML=nav()+'<div class="stats">'+stat('⚡',p.score*10,'Section XP','xp')+stat('🔥',p.streak,'Streak','fire')+stat('💡',p.assisted,'Hints used','best')+'</div><div class="status"><span>Question '+(p.index+1)+' of '+total+'</span><span>'+p.score+' correct</span></div><div class="track" role="progressbar" aria-label="Section progress" aria-valuemin="0" aria-valuemax="'+total+'" aria-valuenow="'+(p.index+(answered?1:0))+'"><div class="bar" style="width:'+((p.index+(answered?1:0))/total*100)+'%"></div></div><article class="card"><span class="topic">'+l.emoji+' '+l.topic+'</span>'+window.StudyFocus.bookmarkHTML(subject,q.id)+'<h2 tabindex="-1">'+esc(q.question)+'</h2>'+(!answered?hintPanel(p,q):'')+'<div class="options">'+q.options.map((opt,i)=>'<button class="option '+(answered&&i===q.answer?'correct':answered&&i===p.selected?'wrong':'')+'" data-option="'+i+'" '+(answered?'disabled':'')+'><span class="letter">'+String.fromCharCode(65+i)+'</span><span>'+esc(opt)+'</span>'+(answered&&i===q.answer?'<span class="check" aria-label="Correct">✓</span>':answered&&i===p.selected?'<span class="check" aria-label="Incorrect">✕</span>':'')+'</button>').join('')+'</div>'+(answered?'<div class="feedback '+(p.selected===q.answer?'':'bad')+'" role="status"><strong>'+(p.selected===q.answer?(p.streak>=3?'On fire! 🔥 '+p.streak+' in a row!':'Correct!')+' <span class="reward">+10 XP</span>':'Not quite. Here is why:')+'</strong></div>'+window.StudyFocus.explanation(subject,q):'')+'<button class="next" id="next" '+(answered?'':'disabled')+'>'+(p.index===total-1?'See section results':'Next question')+'</button></article>';
+  bind('sections',()=>menu(true));window.StudyFocus.bindBookmarks(root,subject);
   const hint=root.querySelector('#hint');if(hint)hint.onclick=()=>{if(p.hintLevel){p.hintLevel=0}else{p.hintLevel=1;if(!p.hinted){p.hinted=true;p.assisted++}}save();render();root.querySelector('#hint').focus({preventScroll:true})};
   const second=root.querySelector('#second');if(second)second.onclick=()=>{p.hintLevel=2;save();render();root.querySelector('#hint').focus({preventScroll:true})};
   root.querySelectorAll('[data-option]').forEach(b=>b.onclick=()=>{
     if(p.selected!==null)return;
-    p.selected=Number(b.dataset.option);StudyMemory.record(subject,mode,q.id,p.selected===q.answer);
-    if(p.selected===q.answer){p.score++;p.streak++;p.bestStreak=Math.max(p.bestStreak,p.streak)}else {p.streak=0;if(!p.wrong.includes(p.index))p.wrong.push(p.index)}
+    p.selected=Number(b.dataset.option);StudyMemory.record(subject,mode,q.id,p.selected===q.answer);window.StudyFocus.review(subject,q.id,p.selected===q.answer);
+    if(p.selected===q.answer){window.StudyFocus.sound();p.score++;p.streak++;p.bestStreak=Math.max(p.bestStreak,p.streak)}else {p.streak=0;if(!p.wrong.includes(p.index))p.wrong.push(p.index)}
     save();render();root.querySelector('#next').focus({preventScroll:true});root.querySelector('.feedback').scrollIntoView({block:'nearest',behavior:'auto'});
   });
   bind('next',()=>{if(p.selected===null)return;p.index++;p.selected=null;p.hintLevel=0;p.hinted=false;if(p.index===total){p.finished=true;p.bestScore=Math.max(p.bestScore??0,p.score);p.recordStreak=Math.max(p.recordStreak,p.bestStreak);save();result(true)}else{save();render(true)}});
@@ -84,6 +87,6 @@ function result(focus=false){
   root.querySelector('#scoreShare').href=shareUrl('I got '+p.score+'/'+total+' in '+l.topic+' ('+mode+' mode) with '+p.score*10+' XP! Try Midterm Survival 💜');
   if(focus)focusHeading();
 }
-if(new URLSearchParams(location.search).get("demo")==="rewards"){document.querySelector("main").dataset.quizView="demo";share.href='https://t.me/share/url?url='+encodeURIComponent(location.origin+location.pathname)+'&text='+encodeURIComponent('Try this '+subjectName+' quiz! 📚');location.replace('collection.html?demo=rewards')}else{save('hard',false);save('easy',false);menu();}
+if(new URLSearchParams(location.search).get("demo")==="rewards"){document.querySelector("main").dataset.quizView="demo";share.href='https://t.me/share/url?url='+encodeURIComponent(location.origin+location.pathname)+'&text='+encodeURIComponent('Try this '+subjectName+' quiz! 📚');location.replace('collection.html?demo=rewards')}else{save('hard',false);save('easy',false);menu();const resume=new URLSearchParams(location.search).get('resume')==='1'?window.StudyFocus.last(subject):null;if(resume){setMode(resume.mode);openSection(resume.section);history.replaceState(null,'',location.pathname+location.hash)}}
 
 

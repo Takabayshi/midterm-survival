@@ -66,7 +66,7 @@
     const s=state(),earned=id==='secret'?s.secret:s.unlocked[subjects.indexOf(toy)];
     if(claim){
       if(preview||!earned||opened.has(id))return;
-      opened.add(id);try{localStorage.setItem(openKey,JSON.stringify([...opened]))}catch{}
+      window.StudyFocus?.sound('box');opened.add(id);try{localStorage.setItem(openKey,JSON.stringify([...opened]))}catch{}
     }else if(!(preview&&id!=='secret')&&!(earned&&opened.has(id)))return;
     returnFocus=id;
     const content=dialog.querySelector('#figure-content'),sequence=++revealSequence;
