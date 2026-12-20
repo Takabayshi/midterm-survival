@@ -28,7 +28,7 @@ function menu(focus=false){
     const action=p.finished?'Results':started?'Resume':'Start';
     return '<button class="section-button" data-section="'+i+'"><span class="section-icon" style="--tint:'+colors[i]+'" aria-hidden="true">'+l.emoji+'</span><span class="section-info"><b>'+l.topic+'</b><small>'+detail+'</small></span><span class="section-action">'+action+'</span></button>'
   }).join('')+'</div><p class="score-note">Earn 10 XP for each correct answer. Keep getting answers right to build your streak!</p>'+(completed===lessons.length?'<div class="overview-end"><div><strong>All sections complete! 🎉</strong><br>Best total: '+score+'/'+total+' · '+score*10+' XP</div><a target="_blank" rel="noopener noreferrer" id="totalShare">Share score</a></div>':'');
-  root.innerHTML+=rewardsPanel(progress,lessons);
+  root.innerHTML+=StudyCollection.subjectPanel('writing',progress);
   root.querySelectorAll('[data-section]').forEach(b=>b.onclick=()=>openSection(Number(b.dataset.section)));
   const totalShare=root.querySelector('#totalShare');if(totalShare)totalShare.href=shareUrl('I finished all five sections of Midterm Survival with '+score+'/'+total+' and '+score*10+' XP! 💜');
   if(focus)focusHeading();
@@ -55,11 +55,11 @@ function result(focus=false){
   const l=lessons[active],p=progress[active],total=l.questions.length;
   const rank=p.score===total?'Academic weapon! 🧠':p.score>=Math.ceil(total*.7)?'Looking good! 😎':'Practice makes progress 🌱';
   root.innerHTML=nav()+'<article class="card result"><div class="result-emoji">🎉</div><h2>'+l.topic+' complete!</h2><div class="score">'+p.score+'/'+total+'</div><h2>'+rank+'</h2><div class="stats">'+stat('⚡',p.score*10,'XP earned','xp')+stat('🔥',p.bestStreak,'Best streak','fire')+stat('🏆',(p.bestScore??p.score)+'/'+total,'Best score','best')+'</div>'+(active<lessons.length-1?'<button class="next" id="nextLesson">Next section</button><button class="secondary" id="retry">Retry this section</button>':'<button class="next" id="allResults">All sections & results</button><button class="secondary" id="retry">Retry this section</button>')+'<a class="share" target="_blank" rel="noopener noreferrer" id="scoreShare">Share score on Telegram</a></article>';
-  if(rewardFlags(progress,lessons)[0]){root.innerHTML=root.innerHTML.replace('<button class="next"',rewardsPanel(progress,lessons,true)+'<button class="next"');}
+  if(StudyCollection.state('writing',progress).unlocked[StudyCollection.subjects.findIndex(s=>s.id==='writing')]){root.innerHTML=root.innerHTML.replace('<button class="next"',StudyCollection.subjectPanel('writing',progress,true)+'<button class="next"');}
   bind('sections',()=>menu(true));bind('retry',()=>{progress[active]={...fresh(),bestScore:p.bestScore,recordStreak:p.recordStreak,priorBest:p.priorBest};save();render(true)});
   if(active<lessons.length-1)bind('nextLesson',()=>openSection(active+1));else bind('allResults',()=>menu(true));
   root.querySelector('#scoreShare').href=shareUrl('I got '+p.score+'/'+total+' in '+l.topic+' with '+p.score*10+' XP! Try Midterm Survival 💜');
   if(focus)focusHeading();
 }
-if(new URLSearchParams(location.search).get("demo")==="rewards"){document.querySelector("main").dataset.quizView="demo";share.href='https://t.me/share/url?url='+encodeURIComponent(location.origin+location.pathname)+'&text='+encodeURIComponent("Try this English Writing quiz! 📚");renderRewardDemo()}else{save();menu();}
+if(new URLSearchParams(location.search).get("demo")==="rewards"){document.querySelector("main").dataset.quizView="demo";share.href='https://t.me/share/url?url='+encodeURIComponent(location.origin+location.pathname)+'&text='+encodeURIComponent("Try this English Writing quiz! 📚");location.replace('collection.html?demo=rewards')}else{save();menu();}
 

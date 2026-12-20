@@ -2,7 +2,7 @@
  const cfg=window.QUIZ_DATABASE,$=s=>document.querySelector(s);
  const login=$('#login'),dash=$('#dashboard'),form=$('#login-form'),msg=$('#login-status'),dataStatus=$('#data-status');
  let token=null,records=[],busy=false,expiration=0;
- const subjects={writing:{total:75,count:5,view:'latest_quiz_progress',names:['Clauses','Sentence structures','Comparison paragraphs','Opinion paragraphs','Paragraph coherence']},marketing:{total:60,count:4,view:'latest_marketing_progress',names:['Digital Marketing & Funnel','Branding & Brand Positioning','Market Research & Customer Persona','Developing a Content Calendar']}};
+ const subjects={writing:{collectible:'The Storykeeper',total:75,count:5,view:'latest_quiz_progress',names:['Clauses','Sentence structures','Comparison paragraphs','Opinion paragraphs','Paragraph coherence']},marketing:{collectible:'The Signal Scout',total:60,count:4,view:'latest_marketing_progress',names:['Digital Marketing & Funnel','Branding & Brand Positioning','Market Research & Customer Persona','Developing a Content Calendar']}};
  let subject=subjects.writing;
  async function api(path,options={},auth=false){
    const headers={apikey:cfg.key,'Content-Type':'application/json',...(auth?{Authorization:'Bearer '+token}:{}),...(options.headers||{})};
@@ -36,7 +36,7 @@
      const tr=document.createElement('tr');
      const cell=v=>{const td=document.createElement('td');td.textContent=String(v);tr.append(td);return td};
      cell(r.nickname);cell(r.score+'/'+subject.total);const a=cell(r.answered+'/'+subject.total),bar=document.createElement('div'),fill=document.createElement('span');bar.className='bar';fill.style.width=Math.max(0,Math.min(100,r.answered/subject.total*100))+'%';bar.append(fill);a.append(bar);
-     cell(r.completed+'/'+subject.count);cell(r.best_streak);cell(r.score*10);cell(r.completed===subject.count?(r.score===subject.total?'🐰 👑':'🐰'):'—');cell(new Date(r.submitted_at).toLocaleString());
+     cell(r.completed+'/'+subject.count);cell(r.best_streak);cell(r.score*10);cell(r.completed===subject.count?subject.collectible:'—');cell(new Date(r.submitted_at).toLocaleString());
      const td=cell(''),details=document.createElement('details'),summary=document.createElement('summary'),list=document.createElement('div');summary.textContent='View sections';list.className='section-details';(Array.isArray(r.sections)?r.sections:[]).slice(0,subject.count).forEach((s,i)=>{const item=document.createElement('div');item.textContent=subject.names[i]+': '+String(s.score??0)+'/15, '+String(s.answered??0)+' answered'+(s.completed?' ✓':'');list.append(item)});details.append(summary,list);td.append(details);rows.append(tr);
    }
  }

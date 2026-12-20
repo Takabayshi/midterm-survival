@@ -1,6 +1,6 @@
 # Midterm Survival — Study Hub
 
-A static, mobile-friendly English Writing practice quiz with 75 multiple-choice questions across five sections, instant explanations, XP, streaks, retries, and two collectible rewards.
+A static, mobile-friendly English Writing practice quiz with 75 multiple-choice questions across five sections, instant explanations, XP, streaks, retries, and original subject collectibles.
 
 ## Publish with GitHub Pages
 1. Extract this ZIP.
@@ -26,4 +26,8 @@ Quiz progress is stored in each visitor's browser. It does not automatically mov
 The quiz keeps its existing browser-local progress. Students can voluntarily share an alias and their progress with the administrator; no login is required for students. The private admin dashboard is at admin.html. Its Supabase Auth login is separate from GitHub. Only a server-authorized administrator can read records; the public browser key cannot read submissions. Scores are self-reported and should not be used as official grades. Stopping sharing stops future sync, but previously submitted records remain.
 
 ## Five-subject hub
-The homepage now lists five subjects (Code of Conduct excluded). Applied Academic Writing is at writing.html and uses the original quiz data, progress key, optional sharing and rewards. Introduction to Digital Marketing is at marketing.html: 60 original practice questions across four weeks, with separate browser-local progress and rewards. The other three subjects are marked as awaiting study materials. The old ?demo=rewards URL redirects to the Writing rewards demo. The dashboard can switch between Writing and Digital Marketing. Each subject has its own optional nickname-sharing consent and separate Supabase progress table.
+The homepage now lists five subjects (Code of Conduct excluded). Applied Academic Writing is at writing.html and uses the original quiz data, progress key, optional sharing and rewards. Introduction to Digital Marketing is at marketing.html: 60 original practice questions across four weeks, with separate browser-local progress and rewards. The other three subjects are marked as awaiting study materials. The old ?demo=rewards URL redirects to the collection preview. The dashboard can switch between Writing and Digital Marketing. Each subject has its own optional nickname-sharing consent and separate Supabase progress table.
+
+
+## Collectibles
+The shared collection shelf at collection.html derives unlocks from completed sections in the existing browser-local quiz records. Each fully completed subject unlocks one original figure, regardless of score; finishing all five reveals the secret figure. Retrying sections preserves best scores and the collectible. No separate reward data or login is required. The three unpublished subjects must be configured in collection.js with their actual progress keys, section counts, questions per section, and page links when their quizzes are added. The demo displays the five regular figures as a preview, never edits progress, and does not reveal the secret unless it is earned. Admin reports show the per-subject collectible; the entire collection is local to the browser.
