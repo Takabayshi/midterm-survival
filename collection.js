@@ -3,7 +3,7 @@
   const subjects=[
     {id:'writing',name:'Applied Academic Writing',short:'Writing',toy:'The Storykeeper',key:'midterm-survival-sections-v2',sections:5,questions:15,href:'writing.html',kind:'story',lore:'Carries a book of unfinished stories, waiting for someone brave enough to write the next chapter.'},
     {id:'ai',name:'AI in Office Application and Business',short:'AI & Business',toy:'The Little Inventor',key:'midterm-survival-ai-v1',sections:null,questions:null,href:null,kind:'inventor',lore:'Collects curious ideas, lost screws and impossible little inventions.'},
-    {id:'finance',name:'Financial Literacy',short:'Financial Literacy',toy:'The Coin Gardener',key:'midterm-survival-finance-v1',sections:null,questions:null,href:null,kind:'gardener',lore:'Plants tiny seeds and patiently watches them grow into something precious.'},
+    {id:'finance',name:'Financial Literacy',short:'Financial Literacy',toy:'The Coin Gardener',key:'midterm-survival-finance-v1',sections:5,questions:15,href:'finance.html',kind:'gardener',lore:'Plants tiny seeds and patiently watches them grow into something precious.'},
     {id:'marketing',name:'Introduction to Digital Marketing',short:'Digital Marketing',toy:'The Signal Scout',key:'midterm-survival-marketing-v1',sections:4,questions:15,href:'marketing.html',kind:'scout',lore:'Follows signals beyond the horizon, looking for stories worth sharing.'},
     {id:'philosophy',name:'Moral Philosophy',short:'Moral Philosophy',toy:'The Quiet Thinker',key:'midterm-survival-philosophy-v1',sections:null,questions:null,href:null,kind:'thinker',lore:'Sits with a little lantern and the questions that do not have easy answers.'}
   ];

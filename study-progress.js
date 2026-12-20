@@ -2,8 +2,8 @@
 (() => {
  const config=window.QUIZ_DATABASE,quiz=window.StudyQuiz,host=document.querySelector('#progress-sharing');
  if(!config||!quiz||!host||new URLSearchParams(location.search).get('demo')==='rewards')return;
- const subject=quiz.subject,count=subject==='writing'?5:4;
- const hardKey=subject==='writing'?'midterm-survival-share-v1':'midterm-survival-marketing-share-v1';
+ const subject=quiz.subject,count=subject==='marketing'?4:5;
+ const hardKey=subject==='writing'?'midterm-survival-share-v1':'midterm-survival-'+subject+'-share-v1';
  const keys={hard:hardKey,easy:'midterm-survival-'+subject+'-easy-share-v1'};
  const state={};
  for(const mode of ['hard','easy']){let setting=null;try{setting=JSON.parse(localStorage.getItem(keys[mode])||'null')}catch{}state[mode]={setting,lastSent:'',timer:null,sending:false,dirty:false,message:''}}
@@ -17,13 +17,13 @@
  const p=JSON.parse(localStorage.getItem(quiz.keys[mode])||'[]'),per=mode==='easy'?8:15;if(p.length!==count)return null;
  const bounded=(n,max)=>Math.max(0,Math.min(max,Math.floor(Number(n)||0)));
  const sections=p.map(s=>{const completed=s.bestScore!=null,answered=completed?per:bounded(Math.max(s.index+(s.selected!==null?1:0),s.priorBest||0),per);return {answered,score:bounded(completed?s.bestScore:Math.max(s.score||0,s.priorBest||0),answered),completed,best_streak:bounded(Math.max(s.bestStreak||0,s.recordStreak||0),per)}});
- const setting=state[mode].setting;return {device_id:setting.id,nickname:setting.nickname,answered:sections.reduce((a,s)=>a+s.answered,0),score:sections.reduce((a,s)=>a+s.score,0),completed:sections.filter(s=>s.completed).length,best_streak:Math.max(...sections.map(s=>s.best_streak)),sections,...(mode==='easy'?{subject}:{})};
+ const setting=state[mode].setting;return {device_id:setting.id,nickname:setting.nickname,answered:sections.reduce((a,s)=>a+s.answered,0),score:sections.reduce((a,s)=>a+s.score,0),completed:sections.filter(s=>s.completed).length,best_streak:Math.max(...sections.map(s=>s.best_streak)),sections,...(subject==='finance'?{mode}:mode==='easy'?{subject}:{})};
  }
  async function submit(mode){
  const s=state[mode];if(!s.setting?.enabled)return;if(s.sending){s.dirty=true;return}
  let payload;try{payload=snapshot(mode)}catch{return}if(!payload)return;
  const body=JSON.stringify(payload);if(body===s.lastSent)return;s.sending=true;message(mode,'Syncing progress…');
- const table=mode==='easy'?'easy_quiz_progress':subject==='writing'?'quiz_progress':'marketing_progress';
+ const table=subject==='finance'?'finance_quiz_progress':mode==='easy'?'easy_quiz_progress':subject==='writing'?'quiz_progress':'marketing_progress';
  try{const res=await fetch(config.url+'/rest/v1/'+table,{method:'POST',headers:{apikey:config.key,'Content-Type':'application/json',Prefer:'return=minimal'},body});if(!res.ok)throw Error('Sync failed');s.lastSent=body;if(s.setting?.enabled)message(mode,'Progress shared privately with the admin.')}
  catch{if(s.setting?.enabled)message(mode,'Not synced yet. Your quiz progress is still saved; tap sync to retry.')}
  finally{s.sending=false;if(s.dirty){s.dirty=false;queue(mode)}}

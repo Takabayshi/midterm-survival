@@ -1,10 +1,10 @@
 const root=document.querySelector('#quiz'),share=document.querySelector('#share'),main=document.querySelector('main');
-const subject=main.dataset.subject==='marketing'?'marketing':'writing';
-const subjectName=subject==='writing'?'Applied Academic Writing':'Introduction to Digital Marketing';
-const hardKey=subject==='writing'?'midterm-survival-sections-v2':'midterm-survival-marketing-v1';
+const subject=['finance','marketing'].includes(main.dataset.subject)?main.dataset.subject:'writing';
+const subjectName={writing:'Applied Academic Writing',marketing:'Introduction to Digital Marketing',finance:'Financial Literacy'}[subject];
+const hardKey=subject==='writing'?'midterm-survival-sections-v2':'midterm-survival-'+subject+'-v1';
 const keys={hard:hardKey,easy:'midterm-survival-'+subject+'-easy-v1'};
 const modeKey='midterm-survival-'+subject+'-mode-v1';
-const easyIndices={writing:[[0,1,2,3,4,5,6,9],[0,1,2,3,4,6,10,13],[0,1,2,3,4,5,7,9],[0,1,2,3,4,5,7,10],[0,1,2,3,4,5,8,9]],marketing:[[0,1,2,3,4,5,6,7],[0,1,2,3,4,5,6,7],[0,1,2,4,5,6,7,8],[0,1,2,3,4,5,6,7]]};
+const easyIndices={finance:Array.from({length:5},()=>[0,1,2,3,4,5,6,7]),writing:[[0,1,2,3,4,5,6,9],[0,1,2,3,4,6,10,13],[0,1,2,3,4,5,7,9],[0,1,2,3,4,5,7,10],[0,1,2,3,4,5,8,9]],marketing:[[0,1,2,3,4,5,6,7],[0,1,2,3,4,5,6,7],[0,1,2,4,5,6,7,8],[0,1,2,3,4,5,6,7]]};
 const banks={};
 for(const level of ['easy','hard'])banks[level]=chapters.map(([topic,emoji,items],section)=>({topic,emoji,questions:(level==='easy'?easyIndices[subject][section]:items.map((_,i)=>i)).map(i=>{const [question,options,answer,why]=items[i];return{question,options,answer,why,hint:gameHints[subject][section][i]}})}));
 const fresh=()=>({index:0,selected:null,score:0,streak:0,bestStreak:0,finished:false,bestScore:null,recordStreak:0,assisted:0,hintLevel:0,hinted:false,wrong:[]});
@@ -84,4 +84,5 @@ function result(focus=false){
   if(focus)focusHeading();
 }
 if(new URLSearchParams(location.search).get("demo")==="rewards"){document.querySelector("main").dataset.quizView="demo";share.href='https://t.me/share/url?url='+encodeURIComponent(location.origin+location.pathname)+'&text='+encodeURIComponent('Try this '+subjectName+' quiz! 📚');location.replace('collection.html?demo=rewards')}else{save('hard',false);save('easy',false);menu();}
+
 

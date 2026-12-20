@@ -3,7 +3,7 @@
  const login=$('#login'),dash=$('#dashboard'),form=$('#login-form'),msg=$('#login-status'),dataStatus=$('#data-status');
  let token=null,records=[],busy=false,expiration=0;
  const subjects={writing:{collectible:'The Storykeeper',total:75,count:5,view:'latest_quiz_progress',names:['Clauses','Sentence structures','Comparison paragraphs','Opinion paragraphs','Paragraph coherence']},marketing:{collectible:'The Signal Scout',total:60,count:4,view:'latest_marketing_progress',names:['Digital Marketing & Funnel','Branding & Brand Positioning','Market Research & Customer Persona','Developing a Content Calendar']}};
- subjects.writingEasy={...subjects.writing,total:40,per:8,collectible:null,view:'latest_easy_quiz_progress',filter:'&subject=eq.writing'};subjects.marketingEasy={...subjects.marketing,total:32,per:8,collectible:null,view:'latest_easy_quiz_progress',filter:'&subject=eq.marketing'};subjects.writing.per=15;subjects.marketing.per=15;let subject=subjects.writing;
+ subjects.writingEasy={...subjects.writing,total:40,per:8,collectible:null,view:'latest_easy_quiz_progress',filter:'&subject=eq.writing'};subjects.marketingEasy={...subjects.marketing,total:32,per:8,collectible:null,view:'latest_easy_quiz_progress',filter:'&subject=eq.marketing'};subjects.writing.per=15;subjects.marketing.per=15;subjects.finance={collectible:'The Coin Gardener',total:75,count:5,per:15,view:'latest_finance_quiz_progress',filter:'&mode=eq.hard',names:['Budgeting & Financial Planning','Economic Activity & Business Cycle','CPI, Inflation & Recession','Credit, Debit & Student Credit Cards','Lines of Credit & Interest']};subjects.financeEasy={...subjects.finance,total:40,per:8,collectible:null,filter:'&mode=eq.easy'};let subject=subjects.writing;
  async function api(path,options={},auth=false){
    const headers={apikey:cfg.key,'Content-Type':'application/json',...(auth?{Authorization:'Bearer '+token}:{}),...(options.headers||{})};
    const res=await fetch(cfg.url+path,{...options,headers,cache:'no-store'});
@@ -54,3 +54,4 @@
  // Discard any confirmation redirect tokens instead of persisting them.
  if(location.hash)history.replaceState(null,'',location.pathname+location.search);
 })();
+

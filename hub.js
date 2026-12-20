@@ -1,6 +1,6 @@
 (() => {
  const set=(id,v)=>document.getElementById(id).textContent=v;let xp=0,streak=0,done=0;
- for(const subject of [{id:'writing',key:'midterm-survival-sections-v2',legacy:'midterm-survival-sections-v1',sections:5,label:'sections'},{id:'marketing',key:'midterm-survival-marketing-v1',sections:4,label:'weeks'}]){
+ for(const subject of [{id:'writing',key:'midterm-survival-sections-v2',legacy:'midterm-survival-sections-v1',sections:5,label:'sections'},{id:'marketing',key:'midterm-survival-marketing-v1',sections:4,label:'weeks'},{id:'finance',key:'midterm-survival-finance-v1',sections:5,label:'sections'}]){
  let hardCompleted=0,easyCompleted=0,started=false;
  for(const mode of ['hard','easy']){
   try{
