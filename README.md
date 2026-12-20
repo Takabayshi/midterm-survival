@@ -1,0 +1,22 @@
+# Midterm Survival — English Writing
+
+A static, mobile-friendly English Writing practice quiz with 75 multiple-choice questions across five sections, instant explanations, XP, streaks, retries, and two collectible rewards.
+
+## Publish with GitHub Pages
+1. Extract this ZIP.
+2. Create a new public repository on GitHub (for example, midterm-survival).
+3. Upload the extracted files at the repository root, not the ZIP itself. Commit the changes.
+4. In the repository, go to Settings > Pages. Select Deploy from a branch, main, and /(root); save.
+5. Once Pages deploys, open the URL shown under Settings > Pages.
+
+For updates, edit the corresponding file and commit it. The Pages address stays the same unless you change the repository name or domain.
+
+## Editing
+- index.html: page structure and main styles
+- questions.js: all 75 questions, options, answers and explanations
+- quiz.js: section progress, XP, streaks and quiz interaction
+- rewards.js and rewards.css: reward logic, demo, and character styles
+
+To preview the rewards, append ?demo=rewards to your hosted URL.
+
+Quiz progress is stored in each visitor's browser. It does not automatically move between different domains. No backend or API keys are required.
