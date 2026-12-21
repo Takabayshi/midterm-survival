@@ -16,11 +16,13 @@
    if(mode==='hard')hardCompleted=completed;else easyCompleted=completed;
   }catch{}
  }
- if(hardCompleted===subject.sections)done++;
+ const completed=Math.max(hardCompleted,easyCompleted);
+ if(completed===subject.sections)done++;
  set(subject.id+'-status','Easy '+easyCompleted+'/'+subject.sections+' · Hard '+hardCompleted+'/'+subject.sections);
- document.getElementById(subject.id+'-fill').style.width=hardCompleted/subject.sections*100+'%';
- document.getElementById(subject.id+'-track').setAttribute('aria-valuenow',hardCompleted);
- set(subject.id+'-start',hardCompleted===subject.sections?'Review quiz':started?'Resume quiz':'Start quiz');
+ document.getElementById(subject.id+'-fill').style.width=completed/subject.sections*100+'%';
+ document.getElementById(subject.id+'-track').setAttribute('aria-valuenow',completed);
+ set(subject.id+'-start',completed===subject.sections?'Review quiz':started?'Resume quiz':'Start quiz');
  }
- set('xp',xp);set('streak',streak);set('done',done+'/5');
+ set('xp',xp+(window.StudyXP?.total()||0));set('streak',streak);set('done',done+'/5');
 })();
+

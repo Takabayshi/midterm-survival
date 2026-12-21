@@ -3,7 +3,7 @@
  const panel=document.querySelector('#cloud-backup');if(!panel)return;
  const cfg=window.QUIZ_DATABASE;
  const pref='midterm-survival-',subjects={writing:6,marketing:4,finance:5};
- const title='Cloud backup';const keys=[pref+'opened-collectibles-v1',pref+'theme-v1',pref+'sections-v1',pref+'daily-goal-v1',pref+'last-section-v1'];
+ const title='Cloud backup';const keys=[pref+'study-xp-v1',pref+'opened-collectibles-v1',pref+'theme-v1',pref+'sections-v1',pref+'daily-goal-v1',pref+'last-section-v1'];
  const specs={};for(const [s,count] of Object.entries(subjects)){const h=s==='writing'?pref+'sections-v2':pref+s+'-v1',e=pref+s+'-easy-v1';keys.push(h,e,pref+s+'-mode-v1',pref+s+'-practice-v1',pref+s+'-review-plan-v1');specs[h]={count,per:15};specs[e]={count,per:8}}
  const read=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch{return null}};
  const hex=a=>Array.from(a,b=>b.toString(16).padStart(2,'0')).join('');
@@ -27,7 +27,8 @@
   else if(k.endsWith('review-plan-v1')){if(b&&typeof b==='object'){const z={cards:{},marks:{}};for(const f of ['cards','marks'])for(const id of new Set([...Object.keys(a?.[f]||{}),...Object.keys(b?.[f]||{})])){if(!/^\d-\d{1,2}$/.test(id))continue;const x=a?.[f]?.[id],y=b?.[f]?.[id];const v=!x?y:!y?x:(y.at||0)>(x.at||0)?y:x;if(v&&Number.isFinite(v.at))z[f][id]=v}updates[k]=JSON.stringify(z)}}
   else if(k.endsWith('daily-goal-v1')){if(b&&/^\d{4}-\d{2}-\d{2}$/.test(b.date)){const v=a?.date===b.date?{date:b.date,items:{...a.items,...b.items}}:a?.date>b.date?a:b;updates[k]=JSON.stringify(v)}}
   else if(k.endsWith('last-section-v1')){if(b&&['writing','marketing','finance'].includes(b.subject)&&['easy','hard'].includes(b.mode)&&Number.isInteger(b.section)&&b.section>=0&&b.section<subjects[b.subject]&&Number.isFinite(b.at)&&(!a||b.at>a.at))updates[k]=JSON.stringify(b)}
-  else if(k.endsWith('opened-collectibles-v1')){if(Array.isArray(b))updates[k]=JSON.stringify([...new Set([...(Array.isArray(a)?a:[]),...b].filter(x=>['writing','finance','marketing','ai','philosophy','secret'].includes(x)))])}
+  else if(k.endsWith('study-xp-v1')){if(Array.isArray(b))updates[k]=JSON.stringify([...new Set([...(Array.isArray(a)?a:[]),...b].filter(x=>typeof x==='string'&&window.StudyXP?.value(x)))])}
+  else if(k.endsWith('opened-collectibles-v1')){if(Array.isArray(b))updates[k]=JSON.stringify([...new Set([...(Array.isArray(a)?a:[]),...b].filter(x=>['writing','finance','marketing','ai','philosophy','secret','writing-hard','finance-hard','marketing-hard','ai-hard','philosophy-hard'].includes(x)))])}
   else if(k.endsWith('sections-v1')){if(!localStorage.getItem(k)&&Array.isArray(b))updates[k]=JSON.stringify(b)}
  }
  // Theme and mode are browser preferences, not progress; leave the current browser choice alone.
@@ -43,3 +44,4 @@
  $('#backup-restore').onclick=()=>run(async d=>{const rows=await request(d.id,'GET');if(!rows.length)throw Error('No backup found for this recovery code.');const bundle=await decrypt(rows[0].encrypted,d.key);if(!confirm('Merge this backup from '+new Date(rows[0].saved_at).toLocaleString()+' with your current progress? Your local best scores are preserved.')){status.textContent='Restore cancelled.';return}restore(bundle);status.textContent='Progress restored. Reloading…';location.reload()});
  $('#backup-delete').onclick=()=>{if(!confirm('Delete the cloud backup for this code? Local progress is not affected.'))return;return run(async d=>{await request(d.id,'DELETE');status.textContent='Cloud copy deleted. Local progress remains.'})}
 })();
+
