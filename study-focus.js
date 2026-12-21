@@ -1,7 +1,7 @@
 /* Private browser-only study habits. This is separate from graded quizzes and analytics. */
 (() => {
  const prefix='midterm-survival-',subjects=['writing','marketing','finance'];
- const meta={writing:{name:'Applied Academic Writing',count:5},marketing:{name:'Introduction to Digital Marketing',count:4},finance:{name:'Financial Literacy',count:5}};
+ const meta={writing:{name:'Applied Academic Writing',count:6},marketing:{name:'Introduction to Digital Marketing',count:4},finance:{name:'Financial Literacy',count:5}};
  const key=s=>prefix+s+'-review-plan-v1',settingsKey=prefix+'study-preferences-v1',dailyKey=prefix+'daily-goal-v1',lastKey=prefix+'last-section-v1';
  const read=(k,f)=>{try{const v=JSON.parse(localStorage.getItem(k)||'null');return v??f}catch{return f}};
  const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}};

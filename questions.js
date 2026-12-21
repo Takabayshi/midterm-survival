@@ -95,3 +95,175 @@ const challenge=[
 ]
 ];
 challenge.forEach((items,i)=>chapters[i][2].push(...items));
+
+chapters.push([
+  "Problem and solution paragraphs",
+  "🛠️",
+  [
+    [
+      "What is the main purpose of a problem and solution paragraph?",
+      [
+        "Compare two people",
+        "Identify an issue and suggest ways to address it",
+        "Tell a fictional story",
+        "Describe only a place"
+      ],
+      1,
+      "It explains an issue and proposes one or more relevant solutions."
+    ],
+    [
+      "In a problem and solution paragraph, what does a cause explain?",
+      [
+        "Why the problem happens",
+        "What the final sentence says",
+        "What the solution costs",
+        "How the paragraph is formatted"
+      ],
+      0,
+      "A cause is a reason why the problem occurs."
+    ],
+    [
+      "Which is an effect of traffic congestion?",
+      [
+        "More people buying private cars",
+        "Poor traffic management",
+        "Longer travel times",
+        "Encouraging carpooling"
+      ],
+      2,
+      "Longer travel times are a consequence of the congestion, not a cause or solution."
+    ],
+    [
+      "Which is a suitable solution to plastic pollution?",
+      [
+        "Using more single-use bags",
+        "Throwing bottles into rivers",
+        "Ignoring plastic waste",
+        "Using reusable bags and bottles"
+      ],
+      3,
+      "Reusable products reduce the amount of single-use plastic waste."
+    ],
+    [
+      "Which order best organizes a problem and solution paragraph?",
+      [
+        "Solution → conclusion → problem → cause → effect",
+        "Problem → cause → effect → solution → conclusion",
+        "Effect → conclusion → solution → cause → problem",
+        "Problem → conclusion → unrelated example → solution → cause"
+      ],
+      1,
+      "Start with the problem, explain why it occurs and its consequences, propose solutions, then conclude."
+    ],
+    [
+      "Which phrase introduces a problem?",
+      [
+        "As a result, …",
+        "To solve this problem, …",
+        "One major problem is …",
+        "In conclusion, …"
+      ],
+      2,
+      "'One major problem is' introduces the issue the paragraph will discuss."
+    ],
+    [
+      "Choose the best transition: 'Many roads are congested. ___, people often arrive at work late.'",
+      [
+        "One possible solution is",
+        "Because of",
+        "For instance",
+        "As a result"
+      ],
+      3,
+      "'As a result' connects the congestion to its consequence: arriving late."
+    ],
+    [
+      "Which phrase introduces a proposed solution?",
+      [
+        "One possible solution is …",
+        "A serious concern is …",
+        "One of the main reasons is …",
+        "This leads to …"
+      ],
+      0,
+      "'One possible solution is' clearly signals an action to address the issue."
+    ],
+    [
+      "Which sentence correctly uses 'because' to explain a cause?",
+      [
+        "Students are late because heavy traffic.",
+        "Students are late because the bus is delayed.",
+        "Students are late because of the bus is delayed.",
+        "Students are late because to delay."
+      ],
+      1,
+      "Use because + subject + verb: 'the bus is delayed' is a clause."
+    ],
+    [
+      "Which sentence uses 'due to' correctly?",
+      [
+        "Due to it rained heavily, the road flooded.",
+        "Due to the road was wet, we stopped.",
+        "Due to heavy rain, the road flooded.",
+        "Due to raining it was heavy, we stopped."
+      ],
+      2,
+      "'Due to' is followed by a noun or noun phrase, such as 'heavy rain'."
+    ],
+    [
+      "Choose the correct first conditional sentence.",
+      [
+        "If people recycle more, they will reduce waste.",
+        "If people will recycle more, they reduce waste.",
+        "If people recycles more, they will reduced waste.",
+        "If people recycled more, they will reducing waste."
+      ],
+      0,
+      "The lesson's pattern is if + present simple, then will + base verb."
+    ],
+    [
+      "Which sentence uses 'should' correctly to recommend a solution?",
+      [
+        "The city should improves public transport.",
+        "The city should improving public transport.",
+        "The city should to improve public transport.",
+        "The city should improve public transport."
+      ],
+      3,
+      "After 'should', use the base verb without 'to' or an -s ending."
+    ],
+    [
+      "Complete the sentence: 'By ___ reusable bags, shoppers can reduce plastic waste.'",
+      [
+        "use",
+        "using",
+        "used",
+        "to use"
+      ],
+      1,
+      "The structure by + verb-ing explains how a result can be achieved."
+    ],
+    [
+      "Read: 'Many students struggle with time management. Social media distractions cause them to lose study time. As a result, assignments are submitted late.' Which sentence would best continue this paragraph?",
+      [
+        "In conclusion, cars produce pollution.",
+        "Students have different favorite colors.",
+        "To address this issue, students can create a study schedule and turn off notifications.",
+        "Another problem in cities is air pollution."
+      ],
+      2,
+      "This solution directly responds to the stated cause of late assignments."
+    ],
+    [
+      "Which conclusion best finishes a paragraph about plastic waste and recycling?",
+      [
+        "One cause of plastic pollution is single-use packaging.",
+        "For example, bottles are made in different colors.",
+        "Nowadays, many people face a new problem: traffic.",
+        "In conclusion, reducing single-use plastics and improving recycling can help protect the environment."
+      ],
+      3,
+      "A conclusion summarizes the relevant solutions and reinforces the paragraph's purpose."
+    ]
+  ]
+]);

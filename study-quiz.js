@@ -4,7 +4,7 @@ const subjectName={writing:'Applied Academic Writing',marketing:'Introduction to
 const hardKey=subject==='writing'?'midterm-survival-sections-v2':'midterm-survival-'+subject+'-v1';
 const keys={hard:hardKey,easy:'midterm-survival-'+subject+'-easy-v1'};
 const modeKey='midterm-survival-'+subject+'-mode-v1';
-const easyIndices={finance:Array.from({length:5},()=>[0,1,2,3,4,5,6,7]),writing:[[0,1,2,3,4,5,6,9],[0,1,2,3,4,6,10,13],[0,1,2,3,4,5,7,9],[0,1,2,3,4,5,7,10],[0,1,2,3,4,5,8,9]],marketing:[[0,1,2,3,4,5,6,7],[0,1,2,3,4,5,6,7],[0,1,2,4,5,6,7,8],[0,1,2,3,4,5,6,7]]};
+const easyIndices={finance:Array.from({length:5},()=>[0,1,2,3,4,5,6,7]),writing:[[0,1,2,3,4,5,6,9],[0,1,2,3,4,6,10,13],[0,1,2,3,4,5,7,9],[0,1,2,3,4,5,7,10],[0,1,2,3,4,5,8,9],[0,1,2,3,4,6,8,11]],marketing:[[0,1,2,3,4,5,6,7],[0,1,2,3,4,5,6,7],[0,1,2,4,5,6,7,8],[0,1,2,3,4,5,6,7]]};
 const banks={};
 for(const level of ['easy','hard'])banks[level]=chapters.map(([topic,emoji,items],section)=>({topic,emoji,questions:(level==='easy'?easyIndices[subject][section]:items.map((_,i)=>i)).map(i=>{const [question,options,answer,why]=items[i];return{id:section+'-'+i,question,options,answer,why,hint:gameHints[subject][section][i]}})}));
 const fresh=()=>({index:0,selected:null,score:0,streak:0,bestStreak:0,finished:false,bestScore:null,recordStreak:0,assisted:0,hintLevel:0,hinted:false,wrong:[]});
@@ -13,7 +13,9 @@ for(const level of ['easy','hard']){
  try{
   const current=localStorage.getItem(keys[level]);
   const legacy=level==='hard'&&subject==='writing'&&!current?localStorage.getItem('midterm-survival-sections-v1'):null;
-  const raw=JSON.parse(current??legacy??'null');
+  let raw=JSON.parse(current??legacy??'null');
+  // Append the new lesson without changing existing question IDs or section records.
+  if(subject==='writing'&&Array.isArray(raw)&&raw.length===5)raw=[...raw,fresh()];
   if(Array.isArray(raw)&&raw.length===banks[level].length&&raw.every((p,i)=>p&&Number.isInteger(p.index)&&p.index>=0&&p.index<=banks[level][i].questions.length&&Number.isInteger(p.score)&&p.score>=0&&p.score<=banks[level][i].questions.length)){
     saved[level]=raw.map((p,i)=>({...fresh(),...p,wrong:Array.isArray(p.wrong)?p.wrong.filter(j=>Number.isInteger(j)&&j>=0&&j<banks[level][i].questions.length):[],...(legacy?{finished:p.index===banks[level][i].questions.length,bestScore:null,recordStreak:Math.max(p.recordStreak??0,p.bestStreak??0),priorBest:p.bestScore??0}:{})}));
   }
@@ -42,7 +44,7 @@ function menu(focus=false){
   const score=progress.reduce((sum,p)=>sum+(p.bestScore??Math.max(p.score,p.priorBest??0)),0);
   const best=Math.max(...progress.map(p=>Math.max(p.recordStreak,p.bestStreak)));
   const total=lessons.reduce((sum,l)=>sum+l.questions.length,0);
-  const colors=['#e9dfff','#fff0cd','#dff4e7','#ffe2ef','#dceeff'];
+  const colors=['#e9dfff','#fff0cd','#dff4e7','#ffe2ef','#dceeff','#f3e5d3'];
   const last=window.StudyFocus.last(subject);
   root.innerHTML=(last?'<button id="continue-section" class="continue-section"><span><b>Continue studying</b><small>'+esc(banks[last.mode][last.section].topic)+' · '+(last.mode==='easy'?'Easy':'Hard')+'</small></span><span aria-hidden="true">→</span></button>':'')+modePicker()+'<div class="stats">'+stat('⚡',score*10,'Best total XP','xp')+stat('🔥',best,'Best streak','fire')+stat('📚',completed+'/'+lessons.length,'Completed','best')+'</div><div class="menu-title"><h2>Choose a section</h2><span>'+lessons[0].questions.length+' questions each</span></div><div class="section-list">'+lessons.map((l,i)=>{
     const p=progress[i],started=p.index>0||p.selected!==null;

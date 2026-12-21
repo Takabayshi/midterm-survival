@@ -2,7 +2,7 @@
 (() => {
  const config=window.QUIZ_DATABASE,quiz=window.StudyQuiz,host=document.querySelector('#progress-sharing');
  if(!config||!quiz||!host||new URLSearchParams(location.search).get('demo')==='rewards')return;
- const subject=quiz.subject,count=subject==='marketing'?4:5;
+ const subject=quiz.subject,count=quiz.banks.hard.length;
  const hardKey=subject==='writing'?'midterm-survival-share-v1':'midterm-survival-'+subject+'-share-v1';
  const keys={hard:hardKey,easy:'midterm-survival-'+subject+'-easy-share-v1'};
  const state={};

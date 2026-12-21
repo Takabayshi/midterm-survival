@@ -1,6 +1,6 @@
 # Midterm Survival — Study Hub
 
-A static, mobile-friendly English Writing practice quiz with 75 multiple-choice questions across five sections, instant explanations, XP, streaks, retries, and original subject collectibles.
+A static, mobile-friendly English Writing practice quiz with 90 multiple-choice Academic Writing questions across six sections, instant explanations, XP, streaks, retries, and original subject collectibles.
 
 ## Publish with GitHub Pages
 1. Extract this ZIP.
@@ -13,7 +13,7 @@ For updates, edit the corresponding file and commit it. The Pages address stays 
 
 ## Editing
 - index.html: page structure and main styles
-- questions.js: all 75 questions, options, answers and explanations
+- questions.js: all 90 Academic Writing questions, options, answers and explanations
 - quiz.js: section progress, XP, streaks and quiz interaction
 - rewards.js and rewards.css: reward logic, demo, and character styles
 
@@ -39,3 +39,6 @@ Each subject earns a sealed blind box based on original quiz completion data. Op
 
 ## Study modes and hints
 The hub displays five subjects first. Writing and Marketing now use `study-quiz.js` with 8 curated questions per section in Easy mode and 15 original questions in Hard mode. Original Hard-mode storage keys and full quiz records are preserved; Easy mode has independent browser-local records. Every question has a simple hint and optional example, and new mistakes can be reviewed after a section. The original records did not store individual mistakes, so historical mistakes are not reconstructed. Hard mode earns collectibles, and Easy mode is for shorter revision. `theme.js` remembers the light/dark choice. The admin can select each subject and mode; voluntary Easy sharing uses a separate consent setting and the existing Supabase project’s `easy_quiz_progress` table. Existing Hard sharing settings and tables remain unchanged. Scores are self-reported practice scores, not official grades.
+
+## Problem and solution paragraphs update
+Writing now has six sections (48 Easy / 90 Hard questions). The new sixth lesson includes problem, causes, effects, solutions, paragraph structure, linking expressions and grammar patterns. Existing section IDs and scores are maintained, and already opened Writing collectibles remain available. The revised database checks accept both original five-section and new six-section submissions.

@@ -1,7 +1,7 @@
 /* Earned status is derived from original quiz records. Opening a box never modifies quiz progress. */
 (() => {
   const subjects=[
-    {id:'writing',name:'Applied Academic Writing',short:'Writing',toy:'The Storykeeper',key:'midterm-survival-sections-v2',sections:5,questions:15,href:'writing.html',kind:'story',lore:'Carries a book of unfinished stories, waiting for someone brave enough to write the next chapter.'},
+    {id:'writing',name:'Applied Academic Writing',short:'Writing',toy:'The Storykeeper',key:'midterm-survival-sections-v2',sections:6,questions:15,href:'writing.html',kind:'story',lore:'Carries a book of unfinished stories, waiting for someone brave enough to write the next chapter.'},
     {id:'ai',name:'AI in Office Application and Business',short:'AI & Business',toy:'The Little Inventor',key:'midterm-survival-ai-v1',sections:null,questions:null,href:null,kind:'inventor',lore:'Collects curious ideas, lost screws and impossible little inventions.'},
     {id:'finance',name:'Financial Literacy',short:'Financial Literacy',toy:'The Coin Gardener',key:'midterm-survival-finance-v1',sections:5,questions:15,href:'finance.html',kind:'gardener',lore:'Plants tiny seeds and patiently watches them grow into something precious.'},
     {id:'marketing',name:'Introduction to Digital Marketing',short:'Digital Marketing',toy:'The Signal Scout',key:'midterm-survival-marketing-v1',sections:4,questions:15,href:'marketing.html',kind:'scout',lore:'Follows signals beyond the horizon, looking for stories worth sharing.'},
@@ -19,7 +19,7 @@
     }catch{return false}
   }
   function state(overrideId,overrideProgress){
-    const unlocked=subjects.map(s=>complete(s,s.id===overrideId?overrideProgress:undefined));
+    const unlocked=subjects.map(s=>complete(s,s.id===overrideId?overrideProgress:undefined)||(s.id==='writing'&&opened.has('writing')));
     const count=unlocked.filter(Boolean).length,all=unlocked.every(Boolean);
     const claimed=subjects.filter((s,i)=>unlocked[i]&&opened.has(s.id)).length;
     return {unlocked,count,secret:all,claimed,ready:count-claimed+(all&&!opened.has('secret')?1:0)};

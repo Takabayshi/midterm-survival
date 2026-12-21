@@ -1,11 +1,12 @@
 (() => {
  const set=(id,v)=>document.getElementById(id).textContent=v;let xp=0,streak=0,done=0;
- for(const subject of [{id:'writing',key:'midterm-survival-sections-v2',legacy:'midterm-survival-sections-v1',sections:5,label:'sections'},{id:'marketing',key:'midterm-survival-marketing-v1',sections:4,label:'weeks'},{id:'finance',key:'midterm-survival-finance-v1',sections:5,label:'sections'}]){
+ for(const subject of [{id:'writing',key:'midterm-survival-sections-v2',legacy:'midterm-survival-sections-v1',sections:6,label:'sections'},{id:'marketing',key:'midterm-survival-marketing-v1',sections:4,label:'weeks'},{id:'finance',key:'midterm-survival-finance-v1',sections:5,label:'sections'}]){
  let hardCompleted=0,easyCompleted=0,started=false;
  for(const mode of ['hard','easy']){
   try{
    const key=mode==='hard'?subject.key:'midterm-survival-'+subject.id+'-easy-v1',current=localStorage.getItem(key),old=mode==='hard'&&!current&&!!subject.legacy;
-   const saved=JSON.parse(current??(old?localStorage.getItem(subject.legacy):null)??'[]'),per=mode==='hard'?15:8;
+   const raw=JSON.parse(current??(old?localStorage.getItem(subject.legacy):null)??'[]'),per=mode==='hard'?15:8;
+   const saved=subject.id==='writing'&&Array.isArray(raw)&&raw.length===5?[...raw,{index:0,score:0,selected:null,bestScore:null}]:raw;
    if(!Array.isArray(saved)||saved.length!==subject.sections||!saved.every(p=>p&&Number.isInteger(p.index)&&p.index>=0&&p.index<=per&&Number.isInteger(p.score)&&p.score>=0&&p.score<=per))continue;
    const bound=(n,max)=>Math.max(0,Math.min(max,Math.floor(Number(n)||0)));
    const completed=old?0:saved.filter(p=>p.bestScore!=null).length;

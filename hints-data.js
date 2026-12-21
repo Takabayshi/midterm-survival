@@ -157,4 +157,66 @@ marketing:[
 ]
 ]
 };
+simpleHints.writing.push([
+  [
+    "Think about what is wrong and what could make it better.",
+    "A paragraph about litter might explain the issue and suggest adding bins."
+  ],
+  [
+    "Ask yourself: why did this happen?",
+    "Heavy rain can be a cause of flooding."
+  ],
+  [
+    "Find something that happens because the roads are crowded.",
+    "A crowded road may make students late for class."
+  ],
+  [
+    "Choose an action that would make the problem smaller.",
+    "Refilling a water bottle avoids buying a new plastic bottle each time."
+  ],
+  [
+    "Introduce the issue before explaining or fixing it.",
+    "Litter: describe it, explain why it happens, show the harm, suggest bins, then summarize."
+  ],
+  [
+    "Find the phrase that names a concern instead of a reason or result.",
+    "'A serious concern is food waste' introduces an issue."
+  ],
+  [
+    "The second sentence tells what happens because of the first.",
+    "It rained heavily. Consequently, the match was canceled."
+  ],
+  [
+    "Look for wording that suggests how to fix something.",
+    "'Another effective way is to save water' introduces an action."
+  ],
+  [
+    "After 'because', look for both a subject and a verb.",
+    "I stayed home because I felt sick."
+  ],
+  [
+    "Find a noun phrase, rather than a complete sentence, after 'due to'.",
+    "Due to poor planning, the project started late."
+  ],
+  [
+    "Use present simple in the if-clause and a base verb after 'will'.",
+    "If we save water, we will reduce our water bills."
+  ],
+  [
+    "A modal such as 'should' is followed by the simplest form of the verb.",
+    "Schools should provide more recycling bins."
+  ],
+  [
+    "The verb immediately after 'by' needs an -ing form.",
+    "By saving water, households can reduce waste."
+  ],
+  [
+    "Choose a practical action related to study time and distractions.",
+    "A student can set a study period and keep the phone away during it."
+  ],
+  [
+    "Look for a closing sentence that connects the issue and proposed fixes.",
+    "To sum up, reducing litter requires cooperation from the community."
+  ]
+]);
 const gameHints=Object.fromEntries(Object.entries(simpleHints).map(([subject,sections])=>[subject,sections.map(section=>section.map(([clue,example])=>['Simple hint',clue,example]))]));

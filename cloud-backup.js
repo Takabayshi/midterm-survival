@@ -2,7 +2,7 @@
 (() => {
  const panel=document.querySelector('#cloud-backup');if(!panel)return;
  const cfg=window.QUIZ_DATABASE;
- const pref='midterm-survival-',subjects={writing:5,marketing:4,finance:5};
+ const pref='midterm-survival-',subjects={writing:6,marketing:4,finance:5};
  const title='Cloud backup';const keys=[pref+'opened-collectibles-v1',pref+'theme-v1',pref+'sections-v1',pref+'daily-goal-v1',pref+'last-section-v1'];
  const specs={};for(const [s,count] of Object.entries(subjects)){const h=s==='writing'?pref+'sections-v2':pref+s+'-v1',e=pref+s+'-easy-v1';keys.push(h,e,pref+s+'-mode-v1',pref+s+'-practice-v1',pref+s+'-review-plan-v1');specs[h]={count,per:15};specs[e]={count,per:8}}
  const read=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch{return null}};
@@ -17,15 +17,16 @@
  function snapshot(){const data={};for(const k of keys){const v=localStorage.getItem(k);if(v!=null)data[k]=v}return {version:1,data}}
  // Merge sections without losing previously earned best scores; resume the attempt with the most answers.
  const num=(x,max)=>Number.isInteger(x)&&x>=0&&x<=max;
+ function migrateSections(a,k){return (k===pref+'sections-v2'||k===pref+'writing-easy-v1')&&Array.isArray(a)&&a.length===5?[...a,{index:0,selected:null,score:0,streak:0,bestStreak:0,finished:false,bestScore:null,recordStreak:0,assisted:0,hintLevel:0,hinted:false,wrong:[]}]:a}
  function validSections(a,{count,per}){return Array.isArray(a)&&a.length===count&&a.every(r=>r&&num(r.index,per)&&num(r.score,per)&&(r.bestScore==null||num(r.bestScore,per))&&(r.selected==null||num(r.selected,3)))}
  function mergeSection(a,b){const progress=x=>x.index+(x.selected!=null?1:0);const chosen=progress(b)>progress(a)?b:a;const best=[a.bestScore,b.bestScore].filter(Number.isInteger);return {...chosen,bestScore:best.length?Math.max(...best):null,recordStreak:Math.max(a.recordStreak||0,b.recordStreak||0)}}
  function mergeMemory(a,b){const z={easy:{},hard:{},mock:[],calc:{right:0,total:0}};for(const m of ['easy','hard'])for(const id of new Set([...Object.keys(a?.[m]||{}),...Object.keys(b?.[m]||{})])){const x=a?.[m]?.[id],y=b?.[m]?.[id];if(!/^\d-\d{1,2}$/.test(id))continue;if(!x||!y){z[m][id]=x||y;continue}const recent=(y.at||0)>(x.at||0)?y:x;z[m][id]={...recent,n:Math.max(x.n||0,y.n||0),wrong:Math.max(x.wrong||0,y.wrong||0),mastered:!!(x.mastered||y.mastered)}}const histories=[...(a?.mock||[]),...(b?.mock||[])].filter(x=>x&&Number.isFinite(x.at)&&Number.isInteger(x.score)&&Number.isInteger(x.total));z.mock=[...new Map(histories.map(x=>[x.at,x])).values()].sort((x,y)=>y.at-x.at).slice(0,10);z.calc={right:Math.max(a?.calc?.right||0,b?.calc?.right||0),total:Math.max(a?.calc?.total||0,b?.calc?.total||0)};return z}
  function restore(bundle){if(bundle?.version!==1||!bundle.data||typeof bundle.data!=='object')throw Error('This backup is not compatible.');const updates={};for(const k of keys){if(typeof bundle.data[k]!=='string')continue;let b;try{b=JSON.parse(bundle.data[k])}catch{continue}const a=read(k);
-  if(specs[k]){if(!validSections(b,specs[k]))continue;updates[k]=JSON.stringify(validSections(a,specs[k])?a.map((r,i)=>mergeSection(r,b[i])):b)}
+  if(specs[k]){b=migrateSections(b,k);const local=migrateSections(a,k);if(!validSections(b,specs[k]))continue;updates[k]=JSON.stringify(validSections(local,specs[k])?local.map((r,i)=>mergeSection(r,b[i])):b)}
   else if(k.endsWith('practice-v1')){if(b&&typeof b==='object')updates[k]=JSON.stringify(mergeMemory(a,b))}
   else if(k.endsWith('review-plan-v1')){if(b&&typeof b==='object'){const z={cards:{},marks:{}};for(const f of ['cards','marks'])for(const id of new Set([...Object.keys(a?.[f]||{}),...Object.keys(b?.[f]||{})])){if(!/^\d-\d{1,2}$/.test(id))continue;const x=a?.[f]?.[id],y=b?.[f]?.[id];const v=!x?y:!y?x:(y.at||0)>(x.at||0)?y:x;if(v&&Number.isFinite(v.at))z[f][id]=v}updates[k]=JSON.stringify(z)}}
   else if(k.endsWith('daily-goal-v1')){if(b&&/^\d{4}-\d{2}-\d{2}$/.test(b.date)){const v=a?.date===b.date?{date:b.date,items:{...a.items,...b.items}}:a?.date>b.date?a:b;updates[k]=JSON.stringify(v)}}
-  else if(k.endsWith('last-section-v1')){if(b&&['writing','marketing','finance'].includes(b.subject)&&['easy','hard'].includes(b.mode)&&Number.isInteger(b.section)&&b.section>=0&&b.section<(b.subject==='marketing'?4:5)&&Number.isFinite(b.at)&&(!a||b.at>a.at))updates[k]=JSON.stringify(b)}
+  else if(k.endsWith('last-section-v1')){if(b&&['writing','marketing','finance'].includes(b.subject)&&['easy','hard'].includes(b.mode)&&Number.isInteger(b.section)&&b.section>=0&&b.section<subjects[b.subject]&&Number.isFinite(b.at)&&(!a||b.at>a.at))updates[k]=JSON.stringify(b)}
   else if(k.endsWith('opened-collectibles-v1')){if(Array.isArray(b))updates[k]=JSON.stringify([...new Set([...(Array.isArray(a)?a:[]),...b].filter(x=>['writing','finance','marketing','ai','philosophy','secret'].includes(x)))])}
   else if(k.endsWith('sections-v1')){if(!localStorage.getItem(k)&&Array.isArray(b))updates[k]=JSON.stringify(b)}
  }
