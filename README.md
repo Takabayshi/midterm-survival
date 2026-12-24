@@ -42,3 +42,6 @@ The hub displays five subjects first. Writing and Marketing now use `study-quiz.
 
 ## Problem and solution paragraphs update
 Writing now has six sections (48 Easy / 90 Hard questions). The new sixth lesson includes problem, causes, effects, solutions, paragraph structure, linking expressions and grammar patterns. Existing section IDs and scores are maintained, and already opened Writing collectibles remain available. The revised database checks accept both original five-section and new six-section submissions.
+
+## Admin Center redesign
+The private dashboard at `admin.html` now loads all six published subject-mode cohorts, displays weighted accuracy (recorded correct divided by recorded answers), completion and current score statistics, and supports filters, pagination, section breakdowns, anonymous question insights and CSV exports. Metrics count shared browser/subject/mode records, not unique students. Each view is limited to the latest 1,000 records; unavailable cohorts are excluded and identified. Regular and Gold Edition eligibility is derived from reported completion; actual XP, claim status, and Secret eligibility remain local and are not inferred. The activity list shows last sync times, not live visits or a full event history. All existing Supabase auth, data policies, and optional sharing behavior are unchanged.
