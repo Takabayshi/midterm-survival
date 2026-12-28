@@ -219,4 +219,66 @@ simpleHints.writing.push([
     "To sum up, reducing litter requires cooperation from the community."
   ]
 ]);
+simpleHints.writing.push([
+  [
+    "Think about the connection between a claim and proof.",
+    "A study can help support a claim about how libraries benefit students."
+  ],
+  [
+    "Look for qualified authors, relevant evidence and editorial review.",
+    "A published research paper explains how its data was collected."
+  ],
+  [
+    "The words must match the source.",
+    "For a short quotation, use quotation marks around the original wording."
+  ],
+  [
+    "Keep the meaning but rebuild the sentence.",
+    "A finding about library use could be expressed using a different sentence pattern."
+  ],
+  [
+    "Focus on the big picture, not every detail.",
+    "A long article about study habits could be reduced to its central finding."
+  ],
+  [
+    "Changing the wording does not change who originated the idea.",
+    "Even a one-sentence summary of a research article needs credit."
+  ],
+  [
+    "Look for author and year together inside parentheses.",
+    "A fictional source: (Chan, 2021)."
+  ],
+  [
+    "Think of a list that helps readers locate all cited sources.",
+    "After an essay, list its cited articles and books."
+  ],
+  [
+    "A narrative citation makes the author's name part of the sentence.",
+    "Chan (2021) explains the finding."
+  ],
+  [
+    "Check both the quotation marks and the page locator.",
+    "A short quote can end in (Chan, 2021, p. 6)."
+  ],
+  [
+    "Check for changed structure, original meaning and citation together.",
+    "Rearrange how the idea is stated, rather than swapping one word."
+  ],
+  [
+    "Think about reusing your own earlier submitted work.",
+    "Ask the instructor about reuse and disclose earlier work when necessary."
+  ],
+  [
+    "After presenting evidence, explain why it matters.",
+    "Claim → evidence → what it means → closing connection."
+  ],
+  [
+    "Choose the statement explaining what the evidence implies.",
+    "A finding about recorded lessons could mean students have more opportunities to review."
+  ],
+  [
+    "Look for surname, initial, year, title and publisher in that order.",
+    "A fictional template: Chan, A. (2021). Book title. Publisher."
+  ]
+]);
 const gameHints=Object.fromEntries(Object.entries(simpleHints).map(([subject,sections])=>[subject,sections.map(section=>section.map(([clue,example])=>['Simple hint',clue,example]))]));

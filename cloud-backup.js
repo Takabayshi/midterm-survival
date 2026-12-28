@@ -2,7 +2,7 @@
 (() => {
  const panel=document.querySelector('#cloud-backup');if(!panel)return;
  const cfg=window.QUIZ_DATABASE;
- const pref='midterm-survival-',subjects={writing:6,marketing:4,finance:5};
+ const pref='midterm-survival-',subjects={writing:7,marketing:4,finance:5};
  const title='Cloud backup';const keys=[pref+'study-xp-v1',pref+'opened-collectibles-v1',pref+'theme-v1',pref+'sections-v1',pref+'daily-goal-v1',pref+'last-section-v1'];
  const specs={};for(const [s,count] of Object.entries(subjects)){const h=s==='writing'?pref+'sections-v2':pref+s+'-v1',e=pref+s+'-easy-v1';keys.push(h,e,pref+s+'-mode-v1',pref+s+'-practice-v1',pref+s+'-review-plan-v1');specs[h]={count,per:15};specs[e]={count,per:8}}
  const read=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch{return null}};
@@ -17,7 +17,7 @@
  function snapshot(){const data={};for(const k of keys){const v=localStorage.getItem(k);if(v!=null)data[k]=v}return {version:1,data}}
  // Merge sections without losing previously earned best scores; resume the attempt with the most answers.
  const num=(x,max)=>Number.isInteger(x)&&x>=0&&x<=max;
- function migrateSections(a,k){return (k===pref+'sections-v2'||k===pref+'writing-easy-v1')&&Array.isArray(a)&&a.length===5?[...a,{index:0,selected:null,score:0,streak:0,bestStreak:0,finished:false,bestScore:null,recordStreak:0,assisted:0,hintLevel:0,hinted:false,wrong:[]}]:a}
+ function migrateSections(a,k){return (k===pref+'sections-v2'||k===pref+'writing-easy-v1')&&Array.isArray(a)&&[5,6].includes(a.length)?[...a,...Array.from({length:subjects.writing-a.length},()=>({index:0,selected:null,score:0,streak:0,bestStreak:0,finished:false,bestScore:null,recordStreak:0,assisted:0,hintLevel:0,hinted:false,wrong:[]}))]:a}
  function validSections(a,{count,per}){return Array.isArray(a)&&a.length===count&&a.every(r=>r&&num(r.index,per)&&num(r.score,per)&&(r.bestScore==null||num(r.bestScore,per))&&(r.selected==null||num(r.selected,3)))}
  function mergeSection(a,b){const progress=x=>x.index+(x.selected!=null?1:0);const chosen=progress(b)>progress(a)?b:a;const best=[a.bestScore,b.bestScore].filter(Number.isInteger);return {...chosen,bestScore:best.length?Math.max(...best):null,recordStreak:Math.max(a.recordStreak||0,b.recordStreak||0)}}
  function mergeMemory(a,b){const z={easy:{},hard:{},mock:[],calc:{right:0,total:0}};for(const m of ['easy','hard'])for(const id of new Set([...Object.keys(a?.[m]||{}),...Object.keys(b?.[m]||{})])){const x=a?.[m]?.[id],y=b?.[m]?.[id];if(!/^\d-\d{1,2}$/.test(id))continue;if(!x||!y){z[m][id]=x||y;continue}const recent=(y.at||0)>(x.at||0)?y:x;z[m][id]={...recent,n:Math.max(x.n||0,y.n||0),wrong:Math.max(x.wrong||0,y.wrong||0),mastered:!!(x.mastered||y.mastered)}}const histories=[...(a?.mock||[]),...(b?.mock||[])].filter(x=>x&&Number.isFinite(x.at)&&Number.isInteger(x.score)&&Number.isInteger(x.total));z.mock=[...new Map(histories.map(x=>[x.at,x])).values()].sort((x,y)=>y.at-x.at).slice(0,10);z.calc={right:Math.max(a?.calc?.right||0,b?.calc?.right||0),total:Math.max(a?.calc?.total||0,b?.calc?.total||0)};return z}

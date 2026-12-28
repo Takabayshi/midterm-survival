@@ -1,6 +1,6 @@
 /* One-time study rewards; independent of quiz scores. */
 (() => {
- const key='midterm-survival-study-xp-v1', counts={writing:6,finance:5,marketing:4}, rates={notes:10,flash:5,review:15,mock:100};
+ const key='midterm-survival-study-xp-v1', counts={writing:7,finance:5,marketing:4}, rates={notes:10,flash:5,review:15,mock:100};
  function value(id){const [subject,kind,item,...rest]=id.split(':');if(!counts[subject]||!rates[kind]||rest.length)return 0;
   if(kind==='mock')return item==='complete'?100:0;
   if(kind==='notes')return /^\d$/.test(item)&&+item<counts[subject]?10:0;

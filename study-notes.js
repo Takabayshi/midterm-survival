@@ -19,3 +19,13 @@ finance:[
 };
 
 window.StudyNotes.writing.push(["A problem and solution paragraph introduces a problem, explains causes (why it happens) and effects (what happens), suggests relevant solutions, and concludes.","Use phrases such as One major problem is, Because of, Due to, As a result, Consequently, One possible solution is, To solve this problem, and In conclusion to connect the ideas.","Grammar: because + subject + verb; due to + noun phrase; if + present simple, will + base verb; should + base verb; by + verb-ing.","Example: Excessive single-use plastic leads to pollution that harms wildlife. People can use reusable bags and bottles, and governments can encourage recycling. Together these actions can reduce plastic waste."]);
+
+window.StudyNotes.writing.push([
+  "Integrate evidence to support claims and build credibility. Choose relevant, reliable research: check the author's expertise, publication, methods and evidence.",
+  "Quote exact words with quotation marks for short quotes. Paraphrase using new wording and sentence structure without changing meaning. Summarize the main ideas more briefly. Cite sources in all three cases.",
+  "APA 7: narrative citation Lee (2024); parenthetical citation (Lee, 2024); short direct quote with a page number: “…” (Lee, 2024, p. 12). For unpaginated quotes, use a suitable locator if available.",
+  "Reference lists appear at the end, usually alphabetized by first author's surname. Book pattern: Author, A. A. (Year). Book title. Publisher. Journal pattern: Author, A. A. (Year). Article title. Journal Title, volume(issue), pages. DOI URL when available. Italicize book titles, journal titles and journal volume numbers.",
+  "Plagiarism includes unattributed copying, inadequate paraphrasing, missing citations (even accidentally), and unauthorized reuse of previously submitted work. Keep track of sources as you write.",
+  "Build paragraphs with topic sentence → supporting explanation → cited evidence → analysis → concluding connection. Use phrases such as According to (introduce), Research suggests (evidence), Similarly (agreement), However (contrast), and Therefore (conclusion).",
+  "Example (fictional source): Feedback can support learning. Lee (2024) suggests that timely feedback helps learners improve. This implies that frequent feedback can guide students as they revise. Thus, feedback can help students make steady progress."
+]);

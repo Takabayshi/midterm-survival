@@ -267,3 +267,175 @@ chapters.push([
     ]
   ]
 ]);
+
+chapters.push([
+  "Academic Source Integration and Referencing Skills",
+  "📚",
+  [
+    [
+      "Why should academic writers integrate credible sources?",
+      [
+        "To replace their own analysis",
+        "To make claims without explaining them",
+        "To support arguments with evidence",
+        "To avoid writing a conclusion"
+      ],
+      2,
+      "Research evidence makes claims more convincing and shows how they relate to existing knowledge."
+    ],
+    [
+      "Which source is usually the strongest evidence for an academic argument about learning methods?",
+      [
+        "A peer-reviewed education journal article with clear methods",
+        "An anonymous social media comment",
+        "An advertisement with no supporting research",
+        "A personal rumor"
+      ],
+      0,
+      "A relevant peer-reviewed article with transparent research methods is generally more credible than unsupported opinions."
+    ],
+    [
+      "What does direct quotation mean?",
+      [
+        "Removing all details from a source",
+        "Changing the words of a source",
+        "Giving only the title of a source",
+        "Using the author's exact words"
+      ],
+      3,
+      "A direct quotation preserves the exact wording and, for a short quote, uses quotation marks."
+    ],
+    [
+      "What is the best definition of paraphrasing?",
+      [
+        "Using the same sentence with a few synonyms",
+        "Restating the same meaning using your own wording and structure",
+        "Copying a paragraph without credit",
+        "Listing every source at the end"
+      ],
+      1,
+      "Paraphrasing changes wording and sentence structure while preserving the meaning; the source must still be cited."
+    ],
+    [
+      "What is summarizing?",
+      [
+        "Presenting the key ideas in a shorter form",
+        "Repeating every supporting detail",
+        "Copying an entire article",
+        "Changing the author's conclusion"
+      ],
+      0,
+      "A summary condenses the main points of a longer text into your own words and includes a citation."
+    ],
+    [
+      "Which source-integration methods require a citation when using someone else's ideas?",
+      [
+        "Only direct quotations",
+        "Only summaries and quotations",
+        "Quotations, paraphrases and summaries",
+        "Only paraphrases"
+      ],
+      2,
+      "All three methods require acknowledgment because the ideas or words came from another source."
+    ],
+    [
+      "Which APA 7 in-text citation is parenthetical?",
+      [
+        "Lee wrote this in 2024.",
+        "Lee, (2024).",
+        "(2024, Lee)",
+        "(Lee, 2024)"
+      ],
+      3,
+      "A parenthetical citation encloses the author's surname and publication year in parentheses, separated by a comma."
+    ],
+    [
+      "Where does a reference list normally appear?",
+      [
+        "Before every paragraph",
+        "At the end of the academic paper",
+        "Only in the title",
+        "Inside each quotation"
+      ],
+      1,
+      "The reference list gives the information readers need to locate the sources cited in the text."
+    ],
+    [
+      "Which sentence uses an APA 7 narrative citation?",
+      [
+        "Lee (2024) suggests that regular feedback supports learning.",
+        "Regular feedback supports learning (Lee, 2024).",
+        "(Lee, 2024) regular feedback supports learning.",
+        "Lee says feedback supports learning (p. 9)."
+      ],
+      0,
+      "In a narrative citation, the author's surname is part of the sentence and the year follows it in parentheses."
+    ],
+    [
+      "Assume a short quotation comes from page 12 of a 2024 text by Lee. Which citation is correct?",
+      [
+        "“Feedback helps learners improve” (Lee, 2024).",
+        "“Feedback helps learners improve” (2024, Lee, 12).",
+        "“Feedback helps learners improve” (Lee, 2024, p. 12).",
+        "Feedback helps learners improve (Lee, 2024, p. 12)."
+      ],
+      2,
+      "For a short direct quote from a paginated source, use quotation marks and include surname, year and page number."
+    ],
+    [
+      "Which is an acceptable paraphrase of the fictional source 'Quiet study spaces help students concentrate' (Lee, 2024)?",
+      [
+        "Quiet study spaces help students concentrate.",
+        "Quiet learning spaces help students concentrate (Lee, 2024).",
+        "Students always achieve perfect grades in quiet rooms (Lee, 2024).",
+        "Students may find it easier to focus when they study in calm surroundings (Lee, 2024)."
+      ],
+      3,
+      "The correct choice expresses the same idea with different structure and wording, and credits the source. It does not exaggerate the finding."
+    ],
+    [
+      "Which action is an example of self-plagiarism?",
+      [
+        "Using a fresh argument with a cited source",
+        "Submitting your previously graded essay again without required disclosure or permission",
+        "Quoting a source with appropriate credit",
+        "Writing an original paragraph"
+      ],
+      1,
+      "Reusing previously submitted work without required disclosure or permission is self-plagiarism. Accidental missing citations can also be plagiarism."
+    ],
+    [
+      "Which sequence best integrates evidence into an academic paragraph?",
+      [
+        "Reference list → conclusion → topic sentence → evidence",
+        "Evidence → unrelated example → topic sentence",
+        "Topic sentence → explanation → cited evidence → analysis → conclusion",
+        "Topic sentence → quotation → unrelated conclusion"
+      ],
+      2,
+      "Introduce the main idea, explain it, present credible evidence, analyze what it shows, and connect the paragraph back to the main claim."
+    ],
+    [
+      "After citing a study about flexible learning, which sentence provides analysis rather than another citation or an unrelated detail?",
+      [
+        "This suggests that flexible access may help students who cannot attend every class.",
+        "The article was published in 2024.",
+        "However, my favorite subject is art.",
+        "According to Lee (2024), flexible learning is possible."
+      ],
+      0,
+      "Analysis interprets the evidence and explains its significance for the argument rather than merely repeating it."
+    ],
+    [
+      "Which is the best APA 7 reference-list entry for a fictional book by Maya Lee, published in 2024 by Cedar Press, titled Learning with feedback? (Ignore italic styling.)",
+      [
+        "Learning with Feedback, Maya Lee, 2024.",
+        "Lee, Maya. Learning with feedback. 2024.",
+        "(Lee, 2024, Cedar Press)",
+        "Lee, M. (2024). Learning with feedback. Cedar Press."
+      ],
+      3,
+      "For a book, the APA reference includes surname and initials, year, title in sentence case (italicized in a formatted reference), and publisher."
+    ]
+  ]
+]);

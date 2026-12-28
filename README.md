@@ -1,6 +1,6 @@
 # Midterm Survival — Study Hub
 
-A static, mobile-friendly English Writing practice quiz with 90 multiple-choice Academic Writing questions across six sections, instant explanations, XP, streaks, retries, and original subject collectibles.
+A static, mobile-friendly English Writing practice quiz with 105 multiple-choice Academic Writing questions across seven sections, instant explanations, XP, streaks, retries, and original subject collectibles.
 
 ## Publish with GitHub Pages
 1. Extract this ZIP.
@@ -13,7 +13,7 @@ For updates, edit the corresponding file and commit it. The Pages address stays 
 
 ## Editing
 - index.html: page structure and main styles
-- questions.js: all 90 Academic Writing questions, options, answers and explanations
+- questions.js: all 105 Academic Writing questions, options, answers and explanations
 - quiz.js: section progress, XP, streaks and quiz interaction
 - rewards.js and rewards.css: reward logic, demo, and character styles
 
@@ -42,3 +42,6 @@ The hub displays five subjects first. Writing and Marketing now use `study-quiz.
 
 ## Problem and solution paragraphs update
 Writing now has six sections (48 Easy / 90 Hard questions). The new sixth lesson includes problem, causes, effects, solutions, paragraph structure, linking expressions and grammar patterns. Existing section IDs and scores are maintained, and already opened Writing collectibles remain available. The revised database checks accept both original five-section and new six-section submissions.
+
+## Academic Source Integration and Referencing Skills update
+Writing now has seven sections (56 Easy / 105 Hard). Section 7 covers reliable sources, source integration, APA 7 citations and references, plagiarism, and paragraph analysis. Questions and hints are original practice examples based on the supplied lesson. Earlier five- or six-section progress and backups are extended with blank records; previously opened rewards are kept. The database accepts five-, six-, and seven-section Writing snapshots.
