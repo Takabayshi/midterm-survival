@@ -21,7 +21,7 @@ main:not([data-quiz-view="menu"]) #math, #math.running + #quiz {display:none}
 #math li{margin:5px 0}
 #math h2{line-height:1.3}
 </style>
-<section class="card" id="math" aria-label="Calculation practice"></section>
+<section class="card" id="math" aria-label="Calculations by topic"></section>
 <section id="quiz" aria-label="Revision quiz"></section><aside id="progress-sharing" class="progress-share" aria-label="Optional class progress sharing" hidden></aside><p class="foot">Practice makes progress. No pressure, no timer. 💜</p></main><script src="finance-questions.js?v=1"></script><script src="collection.js?v=source-integration-1"></script><script src="finance-hints.js?v=1"></script><script src="study-xp.js?v=source-integration-1"></script><script src="study-memory.js?v=1"></script><script src="study-focus.js?v=source-integration-1"></script><script src="study-notes.js?v=source-integration-1"></script><script src="study-tools.js?v=study-hub-2"></script><script src="study-quiz.js?v=source-integration-1"></script><script src="database.js"></script><script src="study-progress.js?v=problem-solution-1"></script><script src="question-analytics.js?v=1"></script><script>
 (() => {
  const box=document.getElementById('math');
@@ -30,7 +30,7 @@ main:not([data-quiz-view="menu"]) #math, #math.running + #quiz {display:none}
  // Each problem includes a hint and the working shown after submission.
  const problems=[
  [0,'You borrow $25,000 and repay $31,000 after 4 years. Find the annual simple interest rate.',pct,6,'Subtract the principal from the total first. Then use R = 100 × I ÷ (P × T).','Interest = 31,000 − 25,000 = $6,000','R = 100 × 6,000 ÷ (25,000 × 4) = 6%'],
- [0,'How much simple interest does $2,400 earn at 5% per year for 3 years?',cash,360,'I = P × R × T ÷ 100. Use 5 for R.','Each year earns 2,400 × 5 ÷ 100 = $120','Interest for 3 years = 120 × 3 = $360'],
+ [0,'How much simple interest does $2,800 earn at 5% per year for 3 years?',cash,420,'I = P × R × T ÷ 100. Use 5 for R.','Each year earns 2,800 × 5 ÷ 100 = $140','Interest for 3 years = 140 × 3 = $420'],
  [0,'A $1,500 loan charges 8% annual simple interest for 6 months. Find the interest only.',cash,60,'Convert months to years before using I = P × R × T ÷ 100.','T = 6 ÷ 12 = 0.5 years','I = 1,500 × 8 × 0.5 ÷ 100 = $60'],
  [0,'You borrow $4,000 at 6% annual simple interest for 9 months. How much do you repay in total?',cash,4180,'Total = principal + interest. Use months ÷ 12 for time.','T = 9 ÷ 12 = 0.75 years','I = 4,000 × 6 × 0.75 ÷ 100 = $180','Total = 4,000 + 180 = $4,180'],
  [0,'You earned $450 in simple interest over 3 years at 5% per year. How much did you deposit?',cash,3000,'Rearrange the formula to find principal. P = 100 × I ÷ (R × T).','R × T = 5 × 3 = 15','P = 100 × 450 ÷ 15 = $3,000'],
@@ -38,7 +38,7 @@ main:not([data-quiz-view="menu"]) #math, #math.running + #quiz {display:none}
  [0,'You repay $9,000 on a $7,000 loan after 2 years. Find the annual simple interest rate to 2 decimal places.',pct,14.29,'R = 100 × (total − principal) ÷ (principal × years). Round only at the end.','Interest = 9,000 − 7,000 = $2,000','R = 100 × 2,000 ÷ (7,000 × 2) ≈ 14.29%'],
  [0,'You save $5,000 at 10% compounded annually for 2 years. How much interest do you earn?',cash,1050,'Each year earns interest on the new balance. Subtract the original deposit at the end.','Year 1 balance = 5,000 × 1.10 = $5,500','Year 2 balance = 5,500 × 1.10 = $6,050','Interest = 6,050 − 5,000 = $1,050'],
  [1,'The same basket cost $250 in the base year and $325 today. What is today’s CPI?','CPI (base = 100)',130,'CPI = current cost ÷ base cost × 100.','Cost ratio = 325 ÷ 250 = 1.3','CPI = 1.3 × 100 = 130'],
- [1,'CPI rises from 125 to 135. What is the inflation rate?',pct,8,'Divide the increase by the old CPI, then multiply by 100.','Increase = 135 − 125 = 10 points','Inflation = 10 ÷ 125 × 100 = 8%'],
+ [1,'CPI rises from 150 to 162. What is the inflation rate?',pct,8,'Divide the increase by the old CPI, then multiply by 100.','Increase = 162 − 150 = 12 points','Inflation = 12 ÷ 150 × 100 = 8%'],
  [1,'CPI falls from 120 to 114. What is the deflation rate? Enter the size of the decrease as a positive percentage.',pct,5,'Divide the drop by the original CPI.','Drop = 120 − 114 = 6 points','Deflation = 6 ÷ 120 × 100 = 5%'],
  [2,'A card has a $1,000 limit and a $600 balance. You pay $40 toward it. How much credit is now available?',cash,440,'Subtract the payment from the balance, then subtract that balance from the limit.','New balance = 600 − 40 = $560','Available = 1,000 − 560 = $440'],
  [2,'You have used $1,250 of a $5,000 credit line. What percentage have you used?','Utilization (%)',25,'Utilization = balance ÷ limit × 100.','Balance ÷ limit = 1,250 ÷ 5,000 = 0.25','Utilization = 0.25 × 100 = 25%'],
@@ -50,7 +50,7 @@ main:not([data-quiz-view="menu"]) #math, #math.running + #quiz {display:none}
  let round,index,missed;
  function menu(){
    box.classList.remove('running');
-   box.innerHTML='<h2>Calculation practice</h2><p>Type your answer, then check every step. Practice scores stay separate from quiz XP.</p><div class="choices"></div>';
+   box.innerHTML='<h2>Calculations by topic</h2><p>Type your answer, then check every step. Practice scores stay separate from quiz XP.</p><div class="choices"></div>';
    [...topics,'All'].forEach((name,id)=>{
      const set=problems.filter(p=>id===topics.length||p[0]===id);
      const b=document.createElement('button');
