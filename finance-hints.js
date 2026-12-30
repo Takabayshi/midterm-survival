@@ -42,13 +42,13 @@ const gameHints={finance:[
   ],
   [
    "Simple hint",
-   "Convert 30% to 0.30 and multiply.",
-   "30% of $200 is $60."
+   "Wants are 30 out of every 100 dollars. Multiply your income by 30 ÷ 100.",
+   "On $200, the wants budget is 200 × 0.30 = $60. How does doubling income change that amount?"
   ],
   [
    "Simple hint",
-   "Subtract money going out from money coming in.",
-   "$100 income minus $70 expenses leaves $30."
+   "The surplus is what you have left. Start with the $500 coming in and take away the bills.",
+   "If you earn $300 and spend $260, you have $40 left. Check by adding 40 + 260."
   ],
   [
    "Simple hint",
@@ -181,13 +181,13 @@ const gameHints={finance:[
   ],
   [
    "Simple hint",
-   "Divide the new cost by the old cost, then multiply by 100.",
-   "$105 compared with $100 gives CPI 105."
+   "CPI compares the same basket in two years. Divide today’s price by the base price and multiply by 100.",
+   "A basket going from $80 to $88 gives 88 ÷ 80 × 100 = 110. The CPI is 110, while the price rise is 10%."
   ],
   [
    "Simple hint",
-   "Find the change relative to the earlier index.",
-   "A rise from 100 to 105 is 5%."
+   "Find the increase in CPI points first. Divide that increase by the starting CPI, then multiply by 100.",
+   "From 100 to 106, the increase is 6 points. So 6 ÷ 100 × 100 = 6%."
   ],
   [
    "Simple hint",
@@ -196,18 +196,18 @@ const gameHints={finance:[
   ],
   [
    "Simple hint",
-   "Divide by the earlier index, not by 100 automatically.",
-   "A rise from 200 to 210 is 5%."
+   "The rise is 10 index points. What percentage of the starting 125 points does that represent?",
+   "From 200 to 210, inflation is (210 − 200) ÷ 200 × 100 = 5%. The starting value matters."
   ],
   [
    "Simple hint",
-   "The base basket is the denominator.",
-   "$150 compared with $100 gives CPI 150."
+   "Use $250 as the base. The current cost goes on top of the fraction. Multiply the ratio by 100.",
+   "A basket rising from $200 to $230 has a CPI of 230 ÷ 200 × 100 = 115."
   ],
   [
    "Simple hint",
-   "A lower new index means a negative result.",
-   "100 falling to 98 is −2%."
+   "Calculate new CPI minus old CPI. Keep the minus sign because prices fell. Divide by the old CPI and multiply by 100.",
+   "A fall from 150 to 147 gives (147 − 150) ÷ 150 × 100 = −2%."
   ],
   [
    "Simple hint",
@@ -273,18 +273,18 @@ const gameHints={finance:[
   ],
   [
    "Simple hint",
-   "Think of a percentage of the borrowing ceiling.",
-   "A $100 balance on a $500 limit is 20%."
+   "Picture the credit limit as a full bar. Utilization measures the share of that bar already used.",
+   "Using $80 of a $400 limit means 80 ÷ 400 × 100 = 20% utilization."
   ],
   [
    "Simple hint",
-   "Subtract what has already been used.",
-   "A $500 limit with $200 used leaves $300."
+   "Split the limit into two parts, used and available. Subtract the used part to find the rest.",
+   "With a $700 limit and $250 used, available credit is 700 − 250 = $450."
   ],
   [
    "Simple hint",
-   "A payment restores part of available credit.",
-   "Paying $10 on a $100 balance reduces it to $90."
+   "A payment lowers the balance. Subtract $40 from what you owe before subtracting that balance from the limit.",
+   "With a $500 limit, a $200 balance and a $30 payment, the new balance is $170. That leaves $330 available."
   ],
   [
    "Simple hint",
@@ -330,58 +330,58 @@ const gameHints={finance:[
   ],
   [
    "Simple hint",
-   "Think of the amount before interest is added.",
-   "A $500 loan starts with principal of $500."
+   "Find the amount that was there on day one, before any interest was added.",
+   "If you borrow $800 and repay $880, the formula starts with $800. The extra $80 is interest."
   ],
   [
    "Simple hint",
-   "Multiply the principal by the yearly rate as a decimal.",
-   "10% of $200 is $20."
+   "Convert the annual rate to a decimal by dividing by 100. Multiply by the loan amount for one year.",
+   "On $600 at 4% for one year, interest is 600 × 0.04 = $24."
   ],
   [
    "Simple hint",
-   "Add the original loan and borrowing cost.",
-   "$200 principal plus $20 interest is $220."
+   "The word total means you return the money you borrowed plus the cost of borrowing.",
+   "If you borrowed $300 and owe $12 interest, the repayment is 300 + 12 = $312."
   ],
   [
    "Simple hint",
-   "Think of interest earning or accruing more interest.",
-   "After $100 earns $10, the next interest calculation may use $110."
+   "Ask what earns interest in the second year. Does the first year’s interest also earn money?",
+   "At 10%, $100 grows to $110. Next year, 10% of $110 earns $11 instead of $10."
   ],
   [
    "Simple hint",
-   "Multiply by the rate and the number of years.",
-   "$100 at 5% for two years earns $10 interest."
+   "Simple interest is the same each year. Find 6% of $2,000 for one year, then multiply by 3.",
+   "At 5% on $800, you earn $40 each year. Over 3 years the interest is $120."
   ],
   [
    "Simple hint",
-   "Convert months to years first.",
-   "One half year gives half of the annual interest."
+   "An annual rate covers twelve months. Multiply the one-year interest by 6 ÷ 12.",
+   "A $500 loan at 4% costs $20 for a year. Six months costs $20 × 6 ÷ 12 = $10."
   ],
   [
    "Simple hint",
-   "Subtract principal from total, then solve for rate.",
-   "$100 interest on $1,000 over two years means 5% annually."
+   "Subtract the original loan from the repayment. Divide by 2 to get one year’s interest, then divide by $7,000 and multiply by 100.",
+   "Borrow $4,000 and repay $4,400 after 2 years. That costs $200 per year. The rate is 200 ÷ 4,000 × 100 = 5%."
   ],
   [
    "Simple hint",
-   "Divide used credit by total credit, then multiply by 100.",
-   "$50 used out of $200 is 25%."
+   "Use the borrowed amount as the numerator and the whole limit as the denominator. Multiply by 100 for a percentage.",
+   "Using $600 of a $2,000 limit gives 600 ÷ 2,000 × 100 = 30%."
   ],
   [
    "Simple hint",
-   "Add balances and limits separately before dividing.",
-   "$200 total used from $1,000 total limit is 20%."
+   "Combine both balances first. Divide by the sum of both limits, then multiply by 100.",
+   "With $100 and $500 used on limits of $500 and $1,500, the combined rate is 600 ÷ 2,000 × 100 = 30%."
   ],
   [
    "Simple hint",
-   "Divide the number of months by 12.",
-   "Three months equals 0.25 years."
+   "One year has 12 months. Write the number of months as a fraction of 12.",
+   "For 3 months, time is 3 ÷ 12 = 0.25 years. Six months lasts twice as long."
   ],
   [
    "Simple hint",
-   "Grow the principal twice by multiplying by 1.10, then subtract the original.",
-   "$100 at 10% grows to $110, then $121 after two years."
+   "Multiply by 1.10 twice so the second year earns interest on the first year’s gains. Then remove the starting amount.",
+   "At 10% per year, $200 grows to $220 and then $242. The interest alone is 242 − 200 = $42."
   ]
  ]
 ]};
