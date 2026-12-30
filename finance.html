@@ -22,7 +22,64 @@ main:not([data-quiz-view="menu"]) #math, #math.running + #quiz {display:none}
 #math h2{line-height:1.3}
 </style>
 <section class="card" id="math" aria-label="Calculations by topic"></section>
-<section id="quiz" aria-label="Revision quiz"></section><aside id="progress-sharing" class="progress-share" aria-label="Optional class progress sharing" hidden></aside><p class="foot">Practice makes progress. No pressure, no timer. 💜</p></main><script src="finance-questions.js?v=1"></script><script src="collection.js?v=source-integration-1"></script><script src="finance-hints.js?v=1"></script><script src="study-xp.js?v=source-integration-1"></script><script src="study-memory.js?v=1"></script><script src="study-focus.js?v=source-integration-1"></script><script src="study-notes.js?v=source-integration-1"></script><script src="study-tools.js?v=study-hub-2"></script><script src="study-quiz.js?v=source-integration-1"></script><script src="database.js"></script><script src="study-progress.js?v=problem-solution-1"></script><script src="question-analytics.js?v=1"></script><script>
+<section id="quiz" aria-label="Revision quiz"></section><aside id="progress-sharing" class="progress-share" aria-label="Optional class progress sharing" hidden></aside><p class="foot">Practice makes progress. No pressure, no timer. 💜</p></main><script src="finance-questions.js?v=1"></script><script src="collection.js?v=source-integration-1"></script><script src="finance-hints.js?v=1"></script><script src="study-xp.js?v=source-integration-1"></script><script src="study-memory.js?v=1"></script><script src="study-focus.js?v=source-integration-1"></script><script src="study-notes.js?v=source-integration-1"></script><script src="study-tools.js?v=study-hub-2"></script><script src="study-quiz.js?v=source-integration-1"></script><script src="database.js"></script><script src="study-progress.js?v=problem-solution-1"></script><script src="question-analytics.js?v=1"></script><style>
+#finance-pad{margin:14px 0;padding:12px 14px;background:#9981d51a;border-radius:14px;color:inherit}
+#finance-pad summary{cursor:pointer;font-weight:700}
+#finance-pad textarea{display:block;width:100%;resize:vertical;min-height:84px;margin:10px 0 6px;padding:10px 12px;font:16px/1.5 system-ui,sans-serif;color:inherit;background:transparent;border:1px solid #a196b8;border-radius:10px}
+#finance-pad textarea:focus{outline:2px solid #9981d5;outline-offset:1px}
+#finance-pad footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px}
+#finance-pad button{padding:6px 12px;font-size:14px;font-weight:700;color:inherit;background:transparent;border:1px solid #ad9dce;border-radius:10px}
+</style>
+<script>
+(() => {
+  // Reuse one pad when the quiz redraws its questions or feedback.
+  const math = document.getElementById('math');
+  const quiz = document.getElementById('quiz');
+  const pad = document.createElement('details');
+  pad.id = 'finance-pad';
+  pad.innerHTML = `<summary>Calculation notes</summary>
+    <textarea rows="3" aria-label="Financial Literacy notes" placeholder="Type your formula and working here…" spellcheck="false" autocomplete="off"></textarea>
+    <footer><span></span><button type="button">Clear</button></footer>`;
+  const field = pad.querySelector('textarea');
+  const status = pad.querySelector('span');
+  const clear = pad.querySelector('button');
+  const key = 'finance-calculation-notes-v1';
+  let undo = '', expanded;
+  try {
+    field.value = localStorage.getItem(key) || '';
+    status.textContent = field.value ? 'Saved in this browser' : 'Auto-saves in this browser';
+  } catch { status.textContent = 'Available until you leave this page'; }
+  function save() {
+    clear.textContent = undo ? 'Undo clear' : 'Clear';
+    clear.hidden = !undo && !field.value;
+    try {
+      if (field.value) localStorage.setItem(key, field.value);
+      else localStorage.removeItem(key);
+      status.textContent = field.value ? 'Saved in this browser' : 'Auto-saves in this browser';
+    } catch { status.textContent = 'Could not save in this browser'; }
+  }
+  clear.hidden = !field.value;
+  field.oninput = () => { undo = ''; save(); };
+  clear.onclick = () => {
+    [field.value, undo] = [undo, field.value];
+    save();
+    field.focus();
+  };
+  pad.querySelector('summary').addEventListener('click', () => { expanded = !pad.open; });
+  function attach() {
+    const form = math.querySelector('form') || quiz.querySelector('#calc-form');
+    const target = form || quiz.querySelector('.card .options');
+    if (!target || target.previousElementSibling === pad) return;
+    pad.open = expanded ?? Boolean(form);
+    target.before(pad);
+  }
+  const observer = new MutationObserver(attach);
+  observer.observe(math, {childList:true});
+  observer.observe(quiz, {childList:true});
+  attach();
+})();
+</script>
+<script>
 (() => {
  const box=document.getElementById('math');
  const topics=['Interest','CPI & inflation','Credit','Budget'];
